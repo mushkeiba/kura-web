@@ -1175,25 +1175,6 @@ body.kura-sei[data-font="gothic"] {
 .k-book__cta:hover { transform: translateY(-2px); background: var(--hinoki); }
 .k-book__cta::after { content: "→"; }
 
-.k-book__tel {
-  display: flex; flex-direction: column; gap: 3px; text-align: left;
-}
-.k-book__tel-label {
-  font-family: var(--serif-en);
-  font-size: 11px;
-  letter-spacing: .26em;
-  text-transform: uppercase;
-  color: rgba(244,239,232,.55);
-}
-.k-book__tel-num {
-  font-family: var(--serif-en);
-  font-size: clamp(24px, 2.8vw, 30px);
-  letter-spacing: .1em;
-  color: var(--paper);
-  transition: color .3s;
-}
-.k-book__tel:hover .k-book__tel-num { color: var(--hinoki); }
-
 .k-book__notes {
   margin-top: 40px;
   font-family: var(--mincho);
@@ -1248,6 +1229,35 @@ body.kura-sei[data-font="gothic"] {
   letter-spacing: .12em;
   color: rgba(244,239,232,.6);
   margin: 0 0 40px;
+}
+.k-inquiry__phone {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 3px;
+}
+.k-inquiry__phone-label {
+  font-family: var(--serif-en);
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: rgba(244,239,232,.55);
+}
+.k-inquiry__phone-num {
+  font-family: var(--serif-en);
+  font-size: clamp(22px, 2.6vw, 28px);
+  letter-spacing: .04em;
+  color: var(--paper);
+  transition: color .3s;
+}
+.k-inquiry__phone:hover .k-inquiry__phone-num { color: var(--hinoki); }
+.k-inquiry__or {
+  display: flex; align-items: center; gap: 16px;
+  margin: 22px 0 40px;
+  font-family: var(--mincho);
+  font-size: 11px;
+  letter-spacing: .14em;
+  color: rgba(244,239,232,.4);
+}
+.k-inquiry__or::before, .k-inquiry__or::after {
+  content: ""; flex: 1; height: 1px; background: rgba(244,239,232,.14);
 }
 .k-inquiry__grid {
   display: grid;
