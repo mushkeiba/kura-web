@@ -190,8 +190,10 @@ const C = {
       airbnbUrl: "https://airbnb.jp/h/kumano-kodo-kura",
       bookingUrl: "https://www.booking.com/hotel/jp/kumanokodo-kura.ja.html",
       notes: ["チェックイン 15:00 〜 / チェックアウト 10:00"],
-      formTitle: "直接のお問い合わせ",
+      formTitle: "直接のご予約・お問い合わせ",
       formSub: "ご質問・ご予約のご相談はこちらから。",
+      telLabel: "お電話でのご予約",
+      orForm: "または、下記フォームより",
       fields: {
         name: "お名前", email: "メールアドレス", ci: "ご到着日", co: "ご出発日",
         guests: "ご人数", msg: "ご質問・ご要望"
@@ -387,8 +389,10 @@ const C = {
       airbnbUrl: "https://airbnb.jp/h/kumano-kodo-kura",
       bookingUrl: "https://www.booking.com/hotel/jp/kumanokodo-kura.en-gb.html",
       notes: ["Check-in 15:00 / Check-out 10:00"],
-      formTitle: "Send a direct enquiry",
+      formTitle: "Direct booking & enquiries",
       formSub: "Questions and booking requests welcome.",
+      telLabel: "By phone",
+      orForm: "Or use the form below",
       fields: {
         name: "Name", email: "Email", ci: "Check-in", co: "Check-out",
         guests: "Guests", msg: "Notes / Requests"
@@ -584,8 +588,10 @@ const C = {
       airbnbUrl: "https://airbnb.jp/h/kumano-kodo-kura",
       bookingUrl: "https://www.booking.com/hotel/jp/kumanokodo-kura.en-gb.html",
       notes: ["入住 15:00〜 / 退房 10:00"],
-      formTitle: "直接洽詢",
+      formTitle: "直接預約・洽詢",
       formSub: "如有任何問題或預訂需求，歡迎由此洽詢。",
+      telLabel: "電話預約",
+      orForm: "或使用下方表單",
       fields: {
         name: "姓名", email: "電子郵件", ci: "入住日期", co: "退房日期",
         guests: "人數", msg: "問題・需求"
@@ -1418,6 +1424,21 @@ function DirectInquiryForm({ lang }) {
       <h3 className="k-inquiry__title reveal">{b.formTitle}</h3>
       <p className="k-inquiry__sub reveal" data-delay="100">{b.formSub}</p>
 
+      <a
+        className="k-inquiry__phone reveal"
+        data-delay="150"
+        href="tel:+819014840536"
+        onClick={() => {
+          if (typeof window !== "undefined" && typeof window.gtag === "function") {
+            window.gtag("event", "click_booking", { channel: "phone", language: lang });
+          }
+        }}
+      >
+        <span className="k-inquiry__phone-label">{b.telLabel}</span>
+        <span className="k-inquiry__phone-num">090ー1484ー0536</span>
+      </a>
+      <div className="k-inquiry__or reveal" data-delay="150"><span>{b.orForm}</span></div>
+
       <div className="k-inquiry__grid">
         <AvailabilityCalendar lang={lang} checkin={checkin} checkout={checkout} onPick={onPick} occupied={occupied} />
 
@@ -1511,14 +1532,6 @@ function BookingSection({ lang }) {
               rel="noopener noreferrer"
               onClick={() => trackClick("booking")}
             >{b.ctaBooking}</a>
-            <a
-              className="k-book__tel"
-              href="tel:+819014840536"
-              onClick={() => trackClick("phone")}
-            >
-              <span className="k-book__tel-label">{b.telLabel}</span>
-              <span className="k-book__tel-num">090ー1484ー0536</span>
-            </a>
           </div>
 
           <div className="k-book__notes">
