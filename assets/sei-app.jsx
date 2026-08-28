@@ -1355,6 +1355,14 @@ function DirectInquiryForm({ lang }) {
       .catch(() => {});
   }, []);
 
+  useEffect(() => {
+    if (status !== "sent") return;
+    const t = setTimeout(() => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }, 3200);
+    return () => clearTimeout(t);
+  }, [status]);
+
   const onPick = (ci, co) => { setCheckin(ci); setCheckout(co); };
 
   const handleField = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
@@ -1397,7 +1405,7 @@ function DirectInquiryForm({ lang }) {
 
   if (status === "sent") {
     return (
-      <div className="k-inquiry k-inquiry--done reveal">
+      <div className="k-inquiry k-inquiry--done reveal is-in">
         <div className="k-inquiry__done-mark"><span>✓</span></div>
         <p className="k-inquiry__done-text">{b.sent}</p>
         <p className="k-inquiry__done-note">{b.sentNote}</p>
