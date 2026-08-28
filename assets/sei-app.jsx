@@ -21,6 +21,15 @@ function JaP({ children }) {
   );
 }
 
+/* ── Trilingual inline helper: tri(lang, ja, en, zh) ─────────
+   多くの箇所が `lang === "ja" ? X : Y` のべた書きだったため、
+   繁体中文追加にあたり第3分岐をまとめて扱えるようにする。 */
+function tri(lang, ja, en, zh) {
+  if (lang === "ja") return ja;
+  if (lang === "zh") return zh;
+  return en;
+}
+
 /* ── Bilingual content ───────────────────────────────────── */
 const C = {
   ja: {
@@ -416,6 +425,203 @@ const C = {
       licenseType: "Inn Business Act – Simple Lodging",
       licenseNumber: "Permit No. Shin-ho-ei 20-7 (Wakayama Pref.)"
     }
+  },
+  zh: {
+    nav: [
+      { id: "room",    label: "客房" },
+      { id: "concept", label: "理念" },
+      { id: "nearby",  label: "神倉・速玉" },
+      { id: "otou",    label: "御燈祭", overlay: "otou" },
+      { id: "hayatama", label: "速玉大社", overlay: "hayatama" },
+      { id: "kinegadani", label: "貴祢谷社", overlay: "kinegadani" },
+      { id: "access",  label: "交通方式" },
+      { id: "book",    label: "預訂" },
+    ],
+    reserve: "預訂",
+    hero: {
+      eyebrow: "日本和歌山縣 新宮市 神倉",
+      title1: "神倉山山腳下，",
+      title2: "片刻的休憩。",
+      sub: "專為走熊野古道的旅人打造，檜木地板美麗典雅的整棟出租民宿。",
+      priceLbl: "純住宿 / 每晚",
+      scroll: "向下捲動"
+    },
+    sectionHead: {
+      room: {
+        index: "01 / 客房",
+        title: "客房介紹",
+        titleEn: "客室のご案内",
+        lede: "以檜木地板打造，沉靜舒適的客房。"
+      },
+      concept: {
+        index: "02 / 理念",
+        title: "民宿理念",
+        titleEn: "宿のコンセプト",
+        lede: "清潔而安靜的休憩空間。"
+      },
+      usp: {
+        index: "03 / 特色",
+        title: "本宿三大特色",
+        titleEn: "当宿の特徴",
+        lede: "地點、用心與獨享——簡單，卻真實不虛的三件事。"
+      },
+      nearby: {
+        index: "04 / 周邊",
+        title: "周邊介紹",
+        titleEn: "周辺のご案内",
+        lede: "神倉神社、餐廳、便利商店，皆在步行可達的範圍內。"
+      },
+      access: {
+        index: "05 / 交通方式",
+        title: "交通方式",
+        titleEn: "アクセス",
+        lede: "〒647-0015 日本和歌山縣新宮市千穗1-8-5"
+      },
+      book: {
+        index: "06 / 預訂",
+        title: "立即預訂",
+        titleEn: "ご予約",
+        lede: "歡迎透過Airbnb預訂，或直接向我們洽詢。"
+      }
+    },
+    room: {
+      title: "整間客房，僅供您獨享。",
+      lede: "以檜木地板打造，乾淨沉靜的一室空間。",
+      body: [
+        "每日僅接待一組客人，最多可入住5〜6位。",
+        "適合家庭、朋友或團體旅行，盡情悠閒地享受。"
+      ],
+      stats: [
+        { num: "1",       unit: "室", lbl: "一日一組" },
+        { num: "5–6",     unit: "位", lbl: "最大人數" },
+        { num: "¥12,000", unit: "起", lbl: "純住宿" }
+      ],
+      caption: "客房全景"
+    },
+    concept: {
+      quote: ["清潔而安靜的", "休憩空間。"],
+      attrib: "",
+      body: [
+        "地板全面採用檜木材質，寢具與衛浴也都保持整潔。",
+        "位於神倉山山腳下，可作為走熊野古道旅人的落腳據點。",
+        "我們期許成為一間不辱熊野古道之名的民宿。"
+      ]
+    },
+    usp: [
+      {
+        num: "01",
+        title: "步行約5分鐘至神倉神社",
+        body: "步行約5分鐘即可抵達傳說中熊野古道起點的神倉神社，是探訪古道的絕佳據點。",
+        meta: "步行約5分鐘",
+        img: "web/kamikura-shrine/view-1.jpg"
+      },
+      {
+        num: "02",
+        title: "檜木地板",
+        body: "地板已全面重新鋪設為檜木材質，赤腳踩踏也十分舒適，腳步聲亦格外柔和。",
+        meta: "全面翻新",
+        img: "web/interior/room-living-1.jpg"
+      },
+      {
+        num: "03",
+        title: "一日一組獨享",
+        body: "整間客房僅供預訂的客人使用，最多可容納5〜6位貴賓。",
+        meta: "最多6位",
+        img: "web/interior/room-overview.jpg"
+      }
+    ],
+    nearby: {
+      featureTitle: "神倉神社",
+      featureLabel: "介紹 · 神倉神社",
+      featureBody: "從神倉山山腳拾級而上538階石梯後，便可見這座古老神社。供奉巨岩「ゴトビキ岩」為御神體，為熊野速玉大社的攝社，被視為熊野信仰的發源地。",
+      featureDist: "步行約5分鐘",
+      nagiTitle: "凪之湯",
+      nagiLabel: "澡堂 · 市民錢湯",
+      nagiBody: "凪之湯是新宮市的公共澡堂。純住宿的夜晚，不妨步行前往當地錢湯泡個湯——這是一間帶有富士山壁畫、充滿懷舊氣息的澡堂。",
+      nagiDist: "步行約15分鐘",
+      nagiHours: "16:00〜21:00（11月、3月為15:30〜20:30）",
+      nagiClosed: "週日、1/1、1/3、1/4公休",
+      nagiPrice: "大人400日圓 / 中人140日圓 / 小孩80日圓",
+      cards: [
+        { src: "web/nearby/restaurant-tanukiya.jpg", name: "狸屋",             dist: "步行2分鐘",  desc: "烏龍麵・蕎麥麵・目張壽司",   addr: "日本和歌山縣新宮市千穗1-1-50",   tel: "0735-22-2978", hours: "11:00–20:00",        closed: "週三公休" },
+        { src: "web/nearby/restaurant-yokaya.jpg",   name: "陽香屋",           dist: "步行2分鐘",  desc: "拉麵・營業至凌晨2點",       addr: "日本和歌山縣新宮市千穗2-4-17",   tel: "0735-21-7920", hours: "11:30–13:30 / 17:30–2:00", closed: "週一公休" },
+        { src: "web/nearby/restaurant-matsusaka.jpg", name: "松坂牛排",        dist: "步行10分鐘", desc: "牛排・僅晚間營業",         addr: "日本和歌山縣新宮市大橋通4-1-13", tel: "0735-22-9468", hours: "17:00–21:00",        closed: "—" },
+        { src: "web/nearby/restaurant-manten.jpg",   name: "萬天",             dist: "步行12分鐘", desc: "大阪燒・鐵板燒",           addr: "日本和歌山縣新宮市新宮542-1",    tel: "0735-23-9277", hours: "—",                    closed: "週日公休" },
+        { src: "web/nearby/naka-kori.jpg",           name: "仲冰店",           dist: "步行7分鐘",  desc: "刨冰・全年無休",           addr: "日本和歌山縣新宮市仲之町2-2-21", tel: "—",            hours: "白天營業",           closed: "全年無休" },
+        { src: "web/nearby/familymart.jpg",          name: "全家便利商店 千穗三丁目店", dist: "步行3分鐘", desc: "便利商店，24小時",      addr: "日本和歌山縣新宮市千穗3丁目",     tel: "—",            hours: "24小時",             closed: "—" },
+        { src: "web/nearby/shop-organic-marche.jpg", name: "天然食品 Kokekokko", dist: "步行3分鐘", desc: "無農藥蔬菜・天然酵母麵包", addr: "日本和歌山縣新宮市千穗1-1-45",   tel: "0735-23-0423", hours: "—",                    closed: "—" },
+        { src: "web/nearby/shop-liquor.jpg",         name: "堀酒店",           dist: "步行4分鐘",  desc: "酒鋪・在地酒",             addr: "日本和歌山縣新宮市千穗1-8-13",   tel: "0735-22-5353", hours: "～19:00",              closed: "—" }
+      ]
+    },
+    access: {
+      pin: ["熊野古道KURA", "日本和歌山縣新宮市千穗1-8-5"],
+      rows: [
+        {
+          label: "電車", letter: "Train",
+          head: "從JR紀勢本線「新宮站」出發",
+          body: "從車站步行約15分鐘（約1.2公里），或搭巴士約6分鐘。"
+        },
+        {
+          label: "巴士", letter: "Bus",
+          head: "熊野御坊南海巴士「神倉神社前」站",
+          body: "巴士站就在民宿附近。車資約200〜300日圓。",
+          table: true
+        },
+        {
+          label: "自駕", letter: "Car",
+          head: "自行開車前來",
+          body: "從新宮南交流道約5分鐘。從東京方向前來，經熊野大迫交流道約35分鐘。停車位基本為1個，如需更多請事先洽詢。"
+        }
+      ],
+      busTableHead: ["新宮站發車", "神倉神社前發車"]
+    },
+    book: {
+      channelTitle: "直接預訂",
+      channelSub: "可透過Airbnb或Booking.com辦理",
+      priceUnit: "純住宿 / 每晚",
+      cta: "透過Airbnb預訂",
+      ctaBooking: "透過Booking.com預訂",
+      airbnbUrl: "https://airbnb.jp/h/kumano-kodo-kura",
+      bookingUrl: "https://www.booking.com/hotel/jp/kumanokodo-kura.en-gb.html",
+      notes: ["入住 15:00〜 / 退房 10:00", "亦可電話洽詢：090－1484－0536"],
+      formTitle: "直接洽詢",
+      formSub: "如有任何問題或預訂需求，歡迎由此洽詢。",
+      fields: {
+        name: "姓名", email: "電子郵件", ci: "入住日期", co: "退房日期",
+        guests: "人數", msg: "問題・需求"
+      },
+      msgPlaceholder: "抵達時間、朝聖行程、或其他需要告知的事項，歡迎自由填寫。",
+      submit: "送出洽詢", sending: "傳送中...", sent: "✓ 已送出",
+      sentNote: "確認空房狀況後，將盡快與您聯繫。",
+      occupiedLegend: "已預訂・無法選擇",
+      errorRequired: "請填寫所有必填欄位。",
+      errorEmail: "請輸入正確格式的電子郵件地址。",
+      errorSend: "傳送失敗，敬請改以電話與我們聯繫。"
+    },
+    otou: {
+      eyebrow: "特別介紹",
+      title: "御燈祭",
+      sub: "就在民宿眼前的神倉神社所舉行的火祭，已有1400年歷史。每年二月六日夜晚舉行。",
+      cta: "前往御燈祭專頁",
+      date: "2 / 6 · 每年"
+    },
+    kinegadani: {
+      eyebrow: "特別介紹",
+      title: "貴祢谷社",
+      sub: "相傳熊野諸神自神倉山下山後，曾遷移至此的古老神社，坐落於靜謐的森林之中。",
+      cta: "前往貴祢谷社專頁",
+      date: "三重縣・紀寶町"
+    },
+    footer: {
+      location: "所在地",
+      sitemap: "網站地圖",
+      contact: "聯絡方式",
+      cred: "© 2026 熊野古道KURA",
+      tagline: "於新宮。",
+      licenseLabel: "營業資訊",
+      licenseType: "旅館業（簡易旅宿）",
+      licenseNumber: "許可編號：和歌山縣指令新保衛第20-7號"
+    }
   }
 };
 
@@ -423,19 +629,19 @@ const BUS_FROM = [];
 const BUS_TO   = [];
 
 const ROOM_IMAGES = [
-  { src: "web/interior/room-overview.jpg",  ja: "客室全景",      en: "Overview" },
-  { src: "web/interior/room-living-1.jpg",  ja: "居間",          en: "Living" },
-  { src: "web/interior/room-bedroom.jpg",   ja: "ヒノキの床",    en: "Hinoki floor" },
-  { src: "web/interior/room-kitchen.jpg",   ja: "キッチン",      en: "Kitchen" },
-  { src: "web/interior/room-washroom.jpg",  ja: "洗面",          en: "Washroom" },
-  { src: "web/interior/room-bath.jpg",      ja: "シャワー",      en: "Shower" },
-  { src: "web/interior/room-toilet.jpg",    ja: "お手洗い",      en: "Lavatory" },
-  { src: "web/interior/room-view.jpg",      ja: "眺め",          en: "View" },
+  { src: "web/interior/room-overview.jpg",  ja: "客室全景",      en: "Overview",     zh: "客房全景" },
+  { src: "web/interior/room-living-1.jpg",  ja: "居間",          en: "Living",       zh: "客廳" },
+  { src: "web/interior/room-bedroom.jpg",   ja: "ヒノキの床",    en: "Hinoki floor", zh: "檜木地板" },
+  { src: "web/interior/room-kitchen.jpg",   ja: "キッチン",      en: "Kitchen",      zh: "廚房" },
+  { src: "web/interior/room-washroom.jpg",  ja: "洗面",          en: "Washroom",     zh: "洗手台" },
+  { src: "web/interior/room-bath.jpg",      ja: "シャワー",      en: "Shower",       zh: "淋浴間" },
+  { src: "web/interior/room-toilet.jpg",    ja: "お手洗い",      en: "Lavatory",     zh: "廁所" },
+  { src: "web/interior/room-view.jpg",      ja: "眺め",          en: "View",         zh: "景色" },
 ];
 
-/* ── helper to render JA text with phrase wrap, EN as plain ── */
+/* ── helper to render JA/ZH text with phrase wrap, EN as plain ── */
 function L({ lang, children }) {
-  if (lang === "ja") return <JaP>{children}</JaP>;
+  if (lang === "ja" || lang === "zh") return <JaP>{children}</JaP>;
   return <>{children}</>;
 }
 
@@ -518,6 +724,8 @@ function Header({ lang, setLang, onOpenSpecial, onOpenMenu }) {
           <button onClick={() => setLang("ja")} className={lang === "ja" ? "is-active" : ""}>JA</button>
           <span>/</span>
           <button onClick={() => setLang("en")} className={lang === "en" ? "is-active" : ""}>EN</button>
+          <span>/</span>
+          <button onClick={() => setLang("zh")} className={lang === "zh" ? "is-active" : ""}>中</button>
         </div>
         <a href="#book" className="k-cta-pill">{c.reserve}</a>
         <button className="k-header__burger" aria-label="menu" onClick={onOpenMenu}><span></span></button>
@@ -617,16 +825,16 @@ function RoomSection({ lang, layout = "strip", onOpen }) {
           <div className="ed-body__aside">
             <div className="ed-meta">
               <div className="ed-meta__row">
-                <span className="ed-meta__lbl">{lang === "ja" ? "1日1組" : "Daily"}</span>
-                <span className="ed-meta__val">{lang === "ja" ? "1室・最大5〜6名" : "1 room · up to 5–6"}</span>
+                <span className="ed-meta__lbl">{tri(lang, "1日1組", "Daily", "一日一組")}</span>
+                <span className="ed-meta__val">{tri(lang, "1室・最大5〜6名", "1 room · up to 5–6", "1室・最多5〜6位")}</span>
               </div>
               <div className="ed-meta__row">
-                <span className="ed-meta__lbl">{lang === "ja" ? "素泊まり" : "Room only"}</span>
+                <span className="ed-meta__lbl">{tri(lang, "素泊まり", "Room only", "純住宿")}</span>
                 <span className="ed-meta__val"><span className="price">¥12,000</span>〜</span>
               </div>
               <div className="ed-meta__row">
-                <span className="ed-meta__lbl">{lang === "ja" ? "床材" : "Floors"}</span>
-                <span className="ed-meta__val">{lang === "ja" ? "ヒノキ・全面張替" : "Hinoki, fully renewed"}</span>
+                <span className="ed-meta__lbl">{tri(lang, "床材", "Floors", "地板材質")}</span>
+                <span className="ed-meta__val">{tri(lang, "ヒノキ・全面張替", "Hinoki, fully renewed", "檜木・全面翻新")}</span>
               </div>
             </div>
           </div>
@@ -634,10 +842,10 @@ function RoomSection({ lang, layout = "strip", onOpen }) {
 
         <div className="k-room__strip" data-rooms={layout} style={{ marginTop: "clamp(40px, 5vw, 70px)" }}>
           {ROOM_IMAGES.map((img, i) => (
-            <button key={i} onClick={() => onOpen(i)} aria-label={img.ja} className={i === 0 ? "is-first" : ""}>
+            <button key={i} onClick={() => onOpen(i)} aria-label={tri(lang, img.ja, img.en, img.zh)} className={i === 0 ? "is-first" : ""}>
               <div className="k-room__strip__media"><img src={img.src} alt="" loading="lazy" /></div>
               <div className="k-room__strip__cap">
-                <span className="ja">{lang === "ja" ? img.ja : img.en}</span>
+                <span className="ja">{tri(lang, img.ja, img.en, img.zh)}</span>
                 <span className="i">{String(i + 1).padStart(2, "0")} / {String(ROOM_IMAGES.length).padStart(2, "0")}</span>
               </div>
             </button>
@@ -711,15 +919,15 @@ function IntroFilm({ lang }) {
   const VID = "RxxfyDZjkes";
   const src = `https://www.youtube-nocookie.com/embed/${VID}?autoplay=1&mute=1&loop=1&playlist=${VID}&controls=0&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&disablekb=1&fs=0`;
   return (
-    <section className="k-sec k-film" aria-label={lang === "ja" ? "館内の映像" : "Film"}>
+    <section className="k-sec k-film" aria-label={tri(lang, "館内の映像", "Film", "館內影片")}>
       <div className="k-sec__inner">
         <div className="k-film__head reveal">
-          <span className="k-film__eyebrow">{lang === "ja" ? "館内の映像" : "Film"}</span>
+          <span className="k-film__eyebrow">{tri(lang, "館内の映像", "Film", "館內影片")}</span>
         </div>
         <div className="k-film__frame reveal">
           <iframe
             src={src}
-            title={lang === "ja" ? "館内の映像" : "Inn film"}
+            title={tri(lang, "館内の映像", "Inn film", "館內影片")}
             allow="autoplay; encrypted-media; picture-in-picture"
             loading="lazy"
           />
@@ -741,7 +949,7 @@ function KamikuraBlock({ lang }) {
             <div className="ed-head__num"><span className="num">03</span><span className="sep">/</span>Kamikura Shrine</div>
             <h2 className="ed-head__ja">{n.featureTitle}</h2>
           </div>
-          <p className="ed-head__lede">{lang === "ja" ? "熊野信仰の発祥地。" : "The birthplace of Kumano faith."}</p>
+          <p className="ed-head__lede">{tri(lang, "熊野信仰の発祥地。", "The birthplace of Kumano faith.", "熊野信仰的發源地。")}</p>
         </div>
         <div className="ed-media reveal">
           <img src="web/kamikura-shrine/view-2.jpg" alt="" style={{ objectPosition: "center 40%" }} />
@@ -752,10 +960,10 @@ function KamikuraBlock({ lang }) {
           </div>
           <div className="ed-body__aside">
             <div className="ed-meta">
-              <div className="ed-meta__row"><span className="ed-meta__lbl">{lang === "ja" ? "距離" : "Distance"}</span><span className="ed-meta__val">{n.featureDist}</span></div>
-              <div className="ed-meta__row"><span className="ed-meta__lbl">{lang === "ja" ? "石段" : "Steps"}</span><span className="ed-meta__val">538</span></div>
-              <div className="ed-meta__row"><span className="ed-meta__lbl">{lang === "ja" ? "御神体" : "Sacred body"}</span><span className="ed-meta__val">{lang === "ja" ? "ゴトビキ岩" : "Gotobiki-iwa"}</span></div>
-              <div className="ed-meta__row"><span className="ed-meta__lbl">{lang === "ja" ? "御祭神" : "Deities"}</span><span className="ed-meta__val">{lang === "ja" ? "天照大神・高倉下命" : "Amaterasu, Takakuraji"}</span></div>
+              <div className="ed-meta__row"><span className="ed-meta__lbl">{tri(lang, "距離", "Distance", "距離")}</span><span className="ed-meta__val">{n.featureDist}</span></div>
+              <div className="ed-meta__row"><span className="ed-meta__lbl">{tri(lang, "石段", "Steps", "石階")}</span><span className="ed-meta__val">538</span></div>
+              <div className="ed-meta__row"><span className="ed-meta__lbl">{tri(lang, "御神体", "Sacred body", "御神體")}</span><span className="ed-meta__val">{tri(lang, "ゴトビキ岩", "Gotobiki-iwa", "神體巨岩")}</span></div>
+              <div className="ed-meta__row"><span className="ed-meta__lbl">{tri(lang, "御祭神", "Deities", "御祭神")}</span><span className="ed-meta__val">{tri(lang, "天照大神・高倉下命", "Amaterasu, Takakuraji", "天照大神・高倉下命")}</span></div>
             </div>
           </div>
         </div>
@@ -772,22 +980,23 @@ function HayatamaBlock({ lang, onOpenSpecial }) {
         <div className="ed-head reveal">
           <div className="ed-head__left">
             <div className="ed-head__num"><span className="num">04</span><span className="sep">/</span>Hayatama-Taisha</div>
-            <h2 className="ed-head__ja">{ja ? "熊野速玉大社" : "Hayatama-Taisha"}</h2>
+            <h2 className="ed-head__ja">{tri(lang, "熊野速玉大社", "Hayatama-Taisha", "熊野速玉大社")}</h2>
           </div>
-          <p className="ed-head__lede">{ja ? "熊野三山の一社、世界遺産。" : "Three-Mountain Shrine · World Heritage"}</p>
+          <p className="ed-head__lede">{tri(lang, "熊野三山の一社、世界遺産。", "Three-Mountain Shrine · World Heritage", "熊野三山之一，世界遺產。")}</p>
         </div>
         <div className="ed-media reveal" onClick={() => onOpenSpecial("hayatama")} style={{ cursor: "pointer" }}>
           <img src="web/hayatama/hayatama-torii-gate.jpg" alt="" style={{ objectPosition: "center 30%" }} />
         </div>
         <div className="ed-body reveal">
           <div className="ed-body__copy">
-            <p>{ja
-              ? "神倉山のゴトビキ岩に祀られていた熊野の神を、この地にお迎えして造営されたと伝わります。神倉が「元宮」、速玉大社が「新宮」と呼ばれ、それが新宮市の地名の由来とも伝えられます。"
-              : "Built to receive the Kumano deities who were enshrined on Gotobiki-iwa at Mt. Kamikura. Kamikura is the 'old shrine', Hayatama-Taisha the 'new shrine' — the origin of the city's name, Shingū."}</p>
+            <p>{tri(lang,
+              "神倉山のゴトビキ岩に祀られていた熊野の神を、この地にお迎えして造営されたと伝わります。神倉が「元宮」、速玉大社が「新宮」と呼ばれ、それが新宮市の地名の由来とも伝えられます。",
+              "Built to receive the Kumano deities who were enshrined on Gotobiki-iwa at Mt. Kamikura. Kamikura is the 'old shrine', Hayatama-Taisha the 'new shrine' — the origin of the city's name, Shingū.",
+              "相傳為了迎接原本供奉於神倉山ゴトビキ岩的熊野諸神而建。神倉被稱為「元宮」，速玉大社則為「新宮」，這也是新宮市地名的由來。")}</p>
           </div>
           <div className="ed-body__aside">
             <button className="ed-cta" type="button" onClick={() => onOpenSpecial("hayatama")}>
-              {ja ? "速玉大社 特設ページへ" : "Open the special page"} <span className="arrow">→</span>
+              {tri(lang, "速玉大社 特設ページへ", "Open the special page", "前往速玉大社專頁")} <span className="arrow">→</span>
             </button>
           </div>
         </div>
@@ -807,7 +1016,7 @@ function NagiBlock({ lang }) {
             <div className="ed-head__num"><span className="num">05</span><span className="sep">/</span>Nagi-no-yu</div>
             <h2 className="ed-head__ja">{n.nagiTitle}</h2>
           </div>
-          <p className="ed-head__lede">{lang === "ja" ? "歩いていける、市民の銭湯。" : "The local public bathhouse, on foot."}</p>
+          <p className="ed-head__lede">{tri(lang, "歩いていける、市民の銭湯。", "The local public bathhouse, on foot.", "步行可達的市民澡堂。")}</p>
         </div>
         <div className="ed-media reveal">
           <img src="web/nagi-no-yu/nagi-no-yu-bath.jpg" alt="" />
@@ -818,10 +1027,10 @@ function NagiBlock({ lang }) {
           </div>
           <div className="ed-body__aside">
             <div className="ed-meta">
-              <div className="ed-meta__row"><span className="ed-meta__lbl">{lang === "ja" ? "距離" : "Distance"}</span><span className="ed-meta__val">{n.nagiDist}</span></div>
-              <div className="ed-meta__row"><span className="ed-meta__lbl">{lang === "ja" ? "営業" : "Hours"}</span><span className="ed-meta__val">{n.nagiHours}</span></div>
-              <div className="ed-meta__row"><span className="ed-meta__lbl">{lang === "ja" ? "定休" : "Closed"}</span><span className="ed-meta__val">{n.nagiClosed}</span></div>
-              <div className="ed-meta__row"><span className="ed-meta__lbl">{lang === "ja" ? "料金" : "Fee"}</span><span className="ed-meta__val">{n.nagiPrice}</span></div>
+              <div className="ed-meta__row"><span className="ed-meta__lbl">{tri(lang, "距離", "Distance", "距離")}</span><span className="ed-meta__val">{n.nagiDist}</span></div>
+              <div className="ed-meta__row"><span className="ed-meta__lbl">{tri(lang, "営業", "Hours", "營業時間")}</span><span className="ed-meta__val">{n.nagiHours}</span></div>
+              <div className="ed-meta__row"><span className="ed-meta__lbl">{tri(lang, "定休", "Closed", "公休日")}</span><span className="ed-meta__val">{n.nagiClosed}</span></div>
+              <div className="ed-meta__row"><span className="ed-meta__lbl">{tri(lang, "料金", "Fee", "費用")}</span><span className="ed-meta__val">{n.nagiPrice}</span></div>
             </div>
           </div>
         </div>
@@ -913,9 +1122,9 @@ function ShopsBlock({ lang }) {
         <div className="ed-head reveal">
           <div className="ed-head__left">
             <div className="ed-head__num"><span className="num">08</span><span className="sep">/</span>Around</div>
-            <h2 className="ed-head__ja">{lang === "ja" ? "周辺の飲食と買物" : "Eat & shop nearby"}</h2>
+            <h2 className="ed-head__ja">{tri(lang, "周辺の飲食と買物", "Eat & shop nearby", "周邊飲食與購物")}</h2>
           </div>
-          <p className="ed-head__lede">{lang === "ja" ? "徒歩圏内のお店です。" : "Shops within walking distance."}</p>
+          <p className="ed-head__lede">{tri(lang, "徒歩圏内のお店です。", "Shops within walking distance.", "步行範圍內的店家。")}</p>
         </div>
 
         <div className="ed-shops__wrap">
@@ -965,14 +1174,14 @@ function ShopsBlock({ lang }) {
                 <div className="meta">{modal.desc} · {modal.dist}</div>
                 {(modal.hours !== "—" || modal.closed !== "—" || modal.tel !== "—") && (
                   <ul className="ed-shops__modal-meta">
-                    {modal.addr && <li><span>{lang === "ja" ? "住所" : "Address"}</span>{modal.addr}</li>}
-                    {modal.hours && modal.hours !== "—" && <li><span>{lang === "ja" ? "営業" : "Hours"}</span>{modal.hours}</li>}
-                    {modal.closed && modal.closed !== "—" && <li><span>{lang === "ja" ? "定休" : "Closed"}</span>{modal.closed}</li>}
-                    {modal.tel && modal.tel !== "—" && <li><span>{lang === "ja" ? "電話" : "Tel"}</span><a href={"tel:" + modal.tel.replace(/-/g, "")}>{modal.tel}</a></li>}
+                    {modal.addr && <li><span>{tri(lang, "住所", "Address", "地址")}</span>{modal.addr}</li>}
+                    {modal.hours && modal.hours !== "—" && <li><span>{tri(lang, "営業", "Hours", "營業時間")}</span>{modal.hours}</li>}
+                    {modal.closed && modal.closed !== "—" && <li><span>{tri(lang, "定休", "Closed", "公休日")}</span>{modal.closed}</li>}
+                    {modal.tel && modal.tel !== "—" && <li><span>{tri(lang, "電話", "Tel", "電話")}</span><a href={"tel:" + modal.tel.replace(/-/g, "")}>{modal.tel}</a></li>}
                   </ul>
                 )}
                 <a className="ed-cta" href={"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent((modal.name || "") + " " + (modal.addr || "和歌山県新宮市"))} target="_blank" rel="noreferrer">
-                  {lang === "ja" ? "Googleマップで開く" : "Open in Google Maps"} <span className="arrow">→</span>
+                  {tri(lang, "Googleマップで開く", "Open in Google Maps", "在Google地圖開啟")} <span className="arrow">→</span>
                 </a>
               </div>
             </>
@@ -1019,7 +1228,7 @@ function AccessSection({ lang }) {
                 <p style={{ fontSize: 14, lineHeight: 1.85, color: "var(--ink-soft)", margin: 0 }}><L lang={lang}>{row.body}</L></p>
                 {row.table && (
                   <p style={{ fontSize: 13, lineHeight: 1.8, color: "var(--ink-soft)", margin: "10px 0 0" }}>
-                    {lang === "ja" ? "運行時刻は熊野御坊南海バスの公式時刻表をご確認ください。" : "Please check the official Kumakou bus timetable for departure times."}
+                    {tri(lang, "運行時刻は熊野御坊南海バスの公式時刻表をご確認ください。", "Please check the official Kumakou bus timetable for departure times.", "詳細發車時刻請參閱熊野御坊南海巴士官方時刻表。")}
                   </p>
                 )}
               </div>
@@ -1027,9 +1236,9 @@ function AccessSection({ lang }) {
           </div>
           <div className="ed-body__aside">
             <div className="ed-meta">
-              <div className="ed-meta__row"><span className="ed-meta__lbl">{lang === "ja" ? "住所" : "Address"}</span><span className="ed-meta__val">{a.pin[1]}</span></div>
-              <div className="ed-meta__row"><span className="ed-meta__lbl">{lang === "ja" ? "駐車場" : "Parking"}</span><span className="ed-meta__val">{lang === "ja" ? "1台（要相談）" : "1 car (ask for more)"}</span></div>
-              <div className="ed-meta__row"><span className="ed-meta__lbl">{lang === "ja" ? "最寄駅" : "Station"}</span><span className="ed-meta__val">{lang === "ja" ? "JR新宮駅" : "Shingū (JR)"}</span></div>
+              <div className="ed-meta__row"><span className="ed-meta__lbl">{tri(lang, "住所", "Address", "地址")}</span><span className="ed-meta__val">{a.pin[1]}</span></div>
+              <div className="ed-meta__row"><span className="ed-meta__lbl">{tri(lang, "駐車場", "Parking", "停車場")}</span><span className="ed-meta__val">{tri(lang, "1台（要相談）", "1 car (ask for more)", "1個車位（如需更多請洽詢）")}</span></div>
+              <div className="ed-meta__row"><span className="ed-meta__lbl">{tri(lang, "最寄駅", "Station", "最近車站")}</span><span className="ed-meta__val">{tri(lang, "JR新宮駅", "Shingū (JR)", "JR新宮站")}</span></div>
             </div>
           </div>
         </div>
@@ -1056,8 +1265,7 @@ function addMonths(d, n) { return new Date(d.getFullYear(), d.getMonth() + n, 1)
 function AvailabilityCalendar({ lang, checkin, checkout, onPick, occupied }) {
   const today = startOfDay(new Date());
   const [viewMonth, setViewMonth] = useState(new Date(today.getFullYear(), today.getMonth(), 1));
-  const ja = lang === "ja";
-  const weekdays = ja ? ["日", "月", "火", "水", "木", "金", "土"] : ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
+  const weekdays = tri(lang, ["日", "月", "火", "水", "木", "金", "土"], ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"], ["日", "一", "二", "三", "四", "五", "六"]);
 
   const isOccupied = (d) => occupied.has(fmtYmd(d));
   const isPastOrOccupied = (d) => d < today || isOccupied(d);
@@ -1083,21 +1291,21 @@ function AvailabilityCalendar({ lang, checkin, checkout, onPick, occupied }) {
   for (let i = 0; i < firstDow; i++) cells.push(null);
   for (let day = 1; day <= daysInMonth; day++) cells.push(new Date(year, month, day));
 
-  const monthLabel = viewMonth.toLocaleDateString(ja ? "ja-JP" : "en-US", { year: "numeric", month: "long" });
+  const monthLabel = viewMonth.toLocaleDateString(tri(lang, "ja-JP", "en-US", "zh-TW"), { year: "numeric", month: "long" });
 
   return (
-    <div className="k-inquiry__cal">
+    <div className="k-inquiry__cal reveal" data-delay="200">
       <div className="k-inquiry__cal-head">
         <button type="button" className="k-inquiry__cal-nav" aria-label="prev month"
                 onClick={() => setViewMonth(addMonths(viewMonth, -1))}>‹</button>
-        <span className="k-inquiry__cal-month">{monthLabel}</span>
+        <span className="k-inquiry__cal-month" key={year + "-" + month}>{monthLabel}</span>
         <button type="button" className="k-inquiry__cal-nav" aria-label="next month"
                 onClick={() => setViewMonth(addMonths(viewMonth, 1))}>›</button>
       </div>
       <div className="k-inquiry__cal-weekdays">
         {weekdays.map((w) => <span key={w}>{w}</span>)}
       </div>
-      <div className="k-inquiry__cal-grid">
+      <div className="k-inquiry__cal-grid" key={year + "-" + month}>
         {cells.map((d, i) => {
           if (!d) return <span key={i} className="k-inquiry__cal-cell k-inquiry__cal-cell--empty" />;
           const disabled = isPastOrOccupied(d);
@@ -1187,12 +1395,10 @@ function DirectInquiryForm({ lang }) {
     }
   };
 
-  const ja = lang === "ja";
-
   if (status === "sent") {
     return (
       <div className="k-inquiry k-inquiry--done reveal">
-        <div className="k-inquiry__done-mark">✓</div>
+        <div className="k-inquiry__done-mark"><span>✓</span></div>
         <p className="k-inquiry__done-text">{b.sent}</p>
         <p className="k-inquiry__done-note">{b.sentNote}</p>
       </div>
@@ -1200,14 +1406,14 @@ function DirectInquiryForm({ lang }) {
   }
 
   return (
-    <div className="k-inquiry reveal">
-      <h3 className="k-inquiry__title">{b.formTitle}</h3>
-      <p className="k-inquiry__sub">{b.formSub}</p>
+    <div className="k-inquiry">
+      <h3 className="k-inquiry__title reveal">{b.formTitle}</h3>
+      <p className="k-inquiry__sub reveal" data-delay="100">{b.formSub}</p>
 
       <div className="k-inquiry__grid">
         <AvailabilityCalendar lang={lang} checkin={checkin} checkout={checkout} onPick={onPick} occupied={occupied} />
 
-        <form className="k-inquiry__form" onSubmit={handleSubmit}>
+        <form className="k-inquiry__form reveal" data-delay="300" onSubmit={handleSubmit}>
           <div className="k-inquiry__dates">
             <div className="k-inquiry__date">
               <span className="k-inquiry__date-label">{b.fields.ci}</span>
@@ -1232,7 +1438,7 @@ function DirectInquiryForm({ lang }) {
             <input type="number" min="1" max="6" value={form.guests} onChange={handleField("guests")} inputMode="numeric" />
           </label>
           <label className="k-inquiry__field">
-            <span>{ja ? "電話番号（任意）" : "Phone (optional)"}</span>
+            <span>{tri(lang, "電話番号（任意）", "Phone (optional)", "電話號碼（選填）")}</span>
             <input type="tel" value={form.phone} onChange={handleField("phone")} autoComplete="tel" />
           </label>
           <label className="k-inquiry__field k-inquiry__field--full">
@@ -1250,7 +1456,9 @@ function DirectInquiryForm({ lang }) {
           {status === "error" && <p className="k-inquiry__error" role="alert">{errMsg}</p>}
 
           <button type="submit" className="k-inquiry__submit" disabled={status === "sending"}>
-            {status === "sending" ? b.sending : b.submit}
+            {status === "sending" ? (
+              <>{b.sending}<span className="k-inquiry__submit-dots"><span></span><span></span><span></span></span></>
+            ) : b.submit}
           </button>
         </form>
       </div>
@@ -1262,7 +1470,6 @@ function DirectInquiryForm({ lang }) {
 function BookingSection({ lang }) {
   const c = C[lang];
   const b = c.book;
-  const ja = lang === "ja";
   const trackClick = (channel) => {
     if (typeof window !== "undefined" && typeof window.gtag === "function") {
       window.gtag("event", "click_booking", {
@@ -1277,9 +1484,10 @@ function BookingSection({ lang }) {
         <SecHead data={c.sectionHead.book} lang={lang} />
         <div className="k-book__panel reveal">
           <p className="k-book__intro">
-            {ja
-              ? "Airbnbまたは Booking.com からご予約いただけます。"
-              : "Reserve via Airbnb or Booking.com."}
+            {tri(lang,
+              "Airbnbまたは Booking.com からご予約いただけます。",
+              "Reserve via Airbnb or Booking.com.",
+              "歡迎透過Airbnb或Booking.com預訂。")}
           </p>
 
           <div className="k-book__price">
@@ -1326,7 +1534,6 @@ function BookingSection({ lang }) {
 /* ── Footer ───────────────────────────────────────────────── */
 /* ── Intro: a quiet logo moment right after hero ────────── */
 function IntroSection({ lang }) {
-  const ja = lang === "ja";
   return (
     <section className="k-intro" aria-label="Brand mark">
       <div className="k-intro__inner reveal">
@@ -1335,9 +1542,10 @@ function IntroSection({ lang }) {
           <img src="logo/logo-transparent.png" alt="熊野古道KURA" />
         </div>
         <p className="k-intro__tag">
-          {ja
-            ? "新宮、神倉山のふもと。ひとときの休憩を、一日一組さまに。"
-            : "At the foot of Mt. Kamikura, in Shingū. A quiet rest — one party per day."}
+          {tri(lang,
+            "新宮、神倉山のふもと。ひとときの休憩を、一日一組さまに。",
+            "At the foot of Mt. Kamikura, in Shingū. A quiet rest — one party per day.",
+            "新宮，神倉山山腳下。一日一組，片刻的休憩。")}
         </p>
         <div className="k-intro__rule"></div>
       </div>
@@ -1354,18 +1562,19 @@ function SpecialsSection({ lang, onOpenSpecial }) {
     { kind: "kinegadani", data: k, img: "web/kinegadani/kinegadani-shrine.jpg", tone: "forest" }
   ];
   return (
-    <section className="k-specials" aria-label={lang === "ja" ? "特設ページ" : "Special pages"}>
+    <section className="k-specials" aria-label={tri(lang, "特設ページ", "Special pages", "特別介紹頁")}>
       <div className="k-specials__head reveal">
         <div className="k-specials__eyebrow">
-          <span className="rule"></span> {lang === "ja" ? "熊野めぐり" : "Kumano sites"}
+          <span className="rule"></span> {tri(lang, "熊野めぐり", "Kumano sites", "熊野巡禮")}
         </div>
         <h2 className="k-specials__title">
-          <L lang={lang}>{lang === "ja" ? "熊野信仰の、はじまりへ。" : "To the origin of the Kumano faith."}</L>
+          <L lang={lang}>{tri(lang, "熊野信仰の、はじまりへ。", "To the origin of the Kumano faith.", "前往熊野信仰的起源。")}</L>
         </h2>
         <p className="k-specials__lede">
-          <L lang={lang}>{lang === "ja"
-            ? "KURAの目の前で行われる火祭りと、神々がのちに移ったと伝わる古社。あわせてご紹介します。"
-            : "The fire festival at our doorstep, and the old shrine where the deities are said to have moved later. Both, side by side."}</L>
+          <L lang={lang}>{tri(lang,
+            "KURAの目の前で行われる火祭りと、神々がのちに移ったと伝わる古社。あわせてご紹介します。",
+            "The fire festival at our doorstep, and the old shrine where the deities are said to have moved later. Both, side by side.",
+            "為您介紹就在KURA眼前舉行的火祭，以及相傳眾神後來遷移至此的古老神社。")}</L>
         </p>
       </div>
 
@@ -1440,15 +1649,15 @@ function Footer({ lang }) {
         <div className="k-footer__mark">
           <LogoMark size={56} color="var(--moss)" />
           <strong>KURA</strong>
-          {lang === "ja" ? "熊野古道" : "Kumano Kodō"}<br/>
-          {lang === "ja" ? "和歌山 · 新宮" : "Shingū · Wakayama"}
+          {tri(lang, "熊野古道", "Kumano Kodō", "熊野古道")}<br/>
+          {tri(lang, "和歌山 · 新宮", "Shingū · Wakayama", "和歌山・新宮")}
         </div>
         <div>
           <h6>{f.location}</h6>
           <ul>
             <li>〒647-0015</li>
-            <li>{lang === "ja" ? "和歌山県新宮市" : "Shingū, Wakayama"}</li>
-            <li>{lang === "ja" ? "千穂 1-8-5" : "1-8-5 Senbo"}</li>
+            <li>{tri(lang, "和歌山県新宮市", "Shingū, Wakayama", "日本和歌山縣新宮市")}</li>
+            <li>{tri(lang, "千穂 1-8-5", "1-8-5 Senbo", "千穗 1-8-5")}</li>
           </ul>
         </div>
         <div>
@@ -1523,6 +1732,8 @@ function MobileMenu({ open, lang, setLang, onClose, onOpenSpecial }) {
             <button onClick={() => setLang("ja")} className={lang === "ja" ? "is-active" : ""}>JA</button>
             <span>/</span>
             <button onClick={() => setLang("en")} className={lang === "en" ? "is-active" : ""}>EN</button>
+            <span>/</span>
+            <button onClick={() => setLang("zh")} className={lang === "zh" ? "is-active" : ""}>中</button>
           </div>
           <a href="#book" onClick={onClose} className="k-cta-pill">{c.reserve}</a>
         </div>
