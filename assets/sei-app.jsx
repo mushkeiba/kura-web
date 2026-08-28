@@ -189,7 +189,7 @@ const C = {
       ctaBooking: "Booking.comで予約する",
       airbnbUrl: "https://airbnb.jp/h/kumano-kodo-kura",
       bookingUrl: "https://www.booking.com/hotel/jp/kumanokodo-kura.ja.html",
-      notes: ["チェックイン 15:00 〜 / チェックアウト 10:00", "お電話でも承ります：090ー1484ー0536"],
+      notes: ["チェックイン 15:00 〜 / チェックアウト 10:00"],
       formTitle: "直接のお問い合わせ",
       formSub: "ご質問・ご予約のご相談はこちらから。",
       fields: {
@@ -386,7 +386,7 @@ const C = {
       ctaBooking: "Reserve on Booking.com",
       airbnbUrl: "https://airbnb.jp/h/kumano-kodo-kura",
       bookingUrl: "https://www.booking.com/hotel/jp/kumanokodo-kura.en-gb.html",
-      notes: ["Check-in 15:00 / Check-out 10:00", "Call us at +81 90-1484-0536"],
+      notes: ["Check-in 15:00 / Check-out 10:00"],
       formTitle: "Send a direct enquiry",
       formSub: "Questions and booking requests welcome.",
       fields: {
@@ -583,7 +583,7 @@ const C = {
       ctaBooking: "透過Booking.com預訂",
       airbnbUrl: "https://airbnb.jp/h/kumano-kodo-kura",
       bookingUrl: "https://www.booking.com/hotel/jp/kumanokodo-kura.en-gb.html",
-      notes: ["入住 15:00〜 / 退房 10:00", "亦可電話洽詢：090－1484－0536"],
+      notes: ["入住 15:00〜 / 退房 10:00"],
       formTitle: "直接洽詢",
       formSub: "如有任何問題或預訂需求，歡迎由此洽詢。",
       fields: {
@@ -1483,13 +1483,6 @@ function BookingSection({ lang }) {
       <div className="k-sec__inner">
         <SecHead data={c.sectionHead.book} lang={lang} />
         <div className="k-book__panel reveal">
-          <p className="k-book__intro">
-            {tri(lang,
-              "Airbnbまたは Booking.com からご予約いただけます。",
-              "Reserve via Airbnb or Booking.com.",
-              "歡迎透過Airbnb或Booking.com預訂。")}
-          </p>
-
           <div className="k-book__price">
             <span className="num"><span className="yen">¥</span>12,000<span className="tilde">〜</span></span>
             <span className="lbl">{b.priceUnit}</span>
