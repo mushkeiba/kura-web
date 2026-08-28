@@ -188,7 +188,12 @@ const C = {
         guests: "ご人数", msg: "ご質問・ご要望"
       },
       msgPlaceholder: "ご到着の時刻、巡礼のご予定、ご要望など、自由にお書きください。",
-      submit: "お問い合わせを送る", sent: "✓ 送信されました"
+      submit: "お問い合わせを送る", sending: "送信中...", sent: "✓ 送信されました",
+      sentNote: "空室確認のうえ、追ってご連絡いたします。",
+      occupiedLegend: "満室・ご予約済み",
+      errorRequired: "必須項目が未入力です。",
+      errorEmail: "メールアドレスの形式が正しくありません。",
+      errorSend: "送信に失敗しました。お手数ですがお電話にてお問い合わせください。"
     },
     otou: {
       eyebrow: "特設ページ",
@@ -380,7 +385,12 @@ const C = {
         guests: "Guests", msg: "Notes / Requests"
       },
       msgPlaceholder: "Arrival time, pilgrimage plans, or anything else we should know.",
-      submit: "Send enquiry", sent: "✓ Sent"
+      submit: "Send enquiry", sending: "Sending...", sent: "✓ Sent",
+      sentNote: "We'll check availability and get back to you.",
+      occupiedLegend: "Booked / unavailable",
+      errorRequired: "Please fill in all required fields.",
+      errorEmail: "Please enter a valid email address.",
+      errorSend: "Something went wrong. Please call us instead."
     },
     otou: {
       eyebrow: "Special page",
@@ -1028,6 +1038,226 @@ function AccessSection({ lang }) {
   );
 }
 
+/* ── kura-app 連携設定 ────────────────────────────────────────
+   availability は公開・認証不問。submitInquiry は低権限トークンのみで
+   ゲート（台帳の管理パスワードは一切ここに置かない）。 */
+const KURA_API_URL = "https://script.google.com/macros/s/AKfycbya86LLxu2tq-8br3eWhjcyC0bd1yfkIPD7YR60fATxC1DX5k24xAI7Bs0cmDFNnOE6/exec";
+const KURA_INQUIRY_TOKEN = "f077906f2106403184700ecaffb92293";
+
+function fmtYmd(d) {
+  const y = d.getFullYear(), m = String(d.getMonth() + 1).padStart(2, "0"), day = String(d.getDate()).padStart(2, "0");
+  return y + "-" + m + "-" + day;
+}
+function sameDay(a, b) { return a && b && fmtYmd(a) === fmtYmd(b); }
+function startOfDay(d) { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; }
+function addMonths(d, n) { return new Date(d.getFullYear(), d.getMonth() + n, 1); }
+
+/* ── 空室カレンダー（チェックイン・チェックアウトの範囲選択） ─── */
+function AvailabilityCalendar({ lang, checkin, checkout, onPick, occupied }) {
+  const today = startOfDay(new Date());
+  const [viewMonth, setViewMonth] = useState(new Date(today.getFullYear(), today.getMonth(), 1));
+  const ja = lang === "ja";
+  const weekdays = ja ? ["日", "月", "火", "水", "木", "金", "土"] : ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
+
+  const isOccupied = (d) => occupied.has(fmtYmd(d));
+  const isPastOrOccupied = (d) => d < today || isOccupied(d);
+  const rangeHasOccupied = (from, to) => {
+    const d = new Date(from);
+    while (d < to) { if (isOccupied(d)) return true; d.setDate(d.getDate() + 1); }
+    return false;
+  };
+
+  const handleClick = (d) => {
+    if (isPastOrOccupied(d)) return;
+    if (!checkin || (checkin && checkout)) { onPick(d, null); return; }
+    // checkin だけある状態
+    if (d <= checkin) { onPick(d, null); return; }
+    if (rangeHasOccupied(checkin, d)) { onPick(d, null); return; } // 間に予約済みの夜があれば選び直し
+    onPick(checkin, d);
+  };
+
+  const year = viewMonth.getFullYear(), month = viewMonth.getMonth();
+  const firstDow = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const cells = [];
+  for (let i = 0; i < firstDow; i++) cells.push(null);
+  for (let day = 1; day <= daysInMonth; day++) cells.push(new Date(year, month, day));
+
+  const monthLabel = viewMonth.toLocaleDateString(ja ? "ja-JP" : "en-US", { year: "numeric", month: "long" });
+
+  return (
+    <div className="k-inquiry__cal">
+      <div className="k-inquiry__cal-head">
+        <button type="button" className="k-inquiry__cal-nav" aria-label="prev month"
+                onClick={() => setViewMonth(addMonths(viewMonth, -1))}>‹</button>
+        <span className="k-inquiry__cal-month">{monthLabel}</span>
+        <button type="button" className="k-inquiry__cal-nav" aria-label="next month"
+                onClick={() => setViewMonth(addMonths(viewMonth, 1))}>›</button>
+      </div>
+      <div className="k-inquiry__cal-weekdays">
+        {weekdays.map((w) => <span key={w}>{w}</span>)}
+      </div>
+      <div className="k-inquiry__cal-grid">
+        {cells.map((d, i) => {
+          if (!d) return <span key={i} className="k-inquiry__cal-cell k-inquiry__cal-cell--empty" />;
+          const disabled = isPastOrOccupied(d);
+          const isCheckin = sameDay(d, checkin);
+          const isCheckout = sameDay(d, checkout);
+          const inRange = checkin && checkout && d > checkin && d < checkout;
+          const cls = [
+            "k-inquiry__cal-cell",
+            disabled && !isCheckin && !isCheckout ? "is-disabled" : "",
+            isOccupied(d) ? "is-occupied" : "",
+            isCheckin || isCheckout ? "is-selected" : "",
+            inRange ? "is-inrange" : "",
+          ].filter(Boolean).join(" ");
+          return (
+            <button key={i} type="button" className={cls} disabled={disabled && !isCheckin}
+                    onClick={() => handleClick(d)}>
+              {d.getDate()}
+            </button>
+          );
+        })}
+      </div>
+      <div className="k-inquiry__cal-legend">
+        <span className="k-inquiry__cal-legend-dot" /> {C[lang].book.occupiedLegend}
+      </div>
+    </div>
+  );
+}
+
+/* ── 直接お問い合わせフォーム ─────────────────────────────── */
+function DirectInquiryForm({ lang }) {
+  const b = C[lang].book;
+  const [checkin, setCheckin] = useState(null);
+  const [checkout, setCheckout] = useState(null);
+  const [occupied, setOccupied] = useState(() => new Set());
+  const [form, setForm] = useState({ name: "", email: "", phone: "", guests: "", message: "" });
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
+  const [errMsg, setErrMsg] = useState("");
+
+  useEffect(() => {
+    fetch(KURA_API_URL + "?action=availability")
+      .then((r) => r.json())
+      .then((json) => {
+        if (json && json.ok && json.data && json.data.occupiedNights) {
+          setOccupied(new Set(json.data.occupiedNights));
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const onPick = (ci, co) => { setCheckin(ci); setCheckout(co); };
+
+  const handleField = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    // ハニーポット：見えない項目に何か入っていたら黙って成功扱いにする
+    if (form._hp) { setStatus("sent"); return; }
+
+    if (!form.name.trim() || !form.email.trim() || !checkin || !checkout) {
+      setStatus("error"); setErrMsg(b.errorRequired); return;
+    }
+    if (!/^\S+@\S+\.\S+$/.test(form.email.trim())) {
+      setStatus("error"); setErrMsg(b.errorEmail); return;
+    }
+
+    setStatus("sending");
+    try {
+      const payload = {
+        name: form.name.trim(),
+        email: form.email.trim(),
+        phone: form.phone.trim(),
+        checkin: fmtYmd(checkin),
+        checkout: fmtYmd(checkout),
+        guests: form.guests.trim(),
+        message: form.message.trim(),
+      };
+      const url = new URL(KURA_API_URL);
+      url.searchParams.set("action", "submitInquiry");
+      url.searchParams.set("token", KURA_INQUIRY_TOKEN);
+      url.searchParams.set("payload", JSON.stringify(payload));
+      const res = await fetch(url.toString());
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.error || "failed");
+      setStatus("sent");
+    } catch (err) {
+      setStatus("error"); setErrMsg(b.errorSend);
+    }
+  };
+
+  const ja = lang === "ja";
+
+  if (status === "sent") {
+    return (
+      <div className="k-inquiry k-inquiry--done reveal">
+        <div className="k-inquiry__done-mark">✓</div>
+        <p className="k-inquiry__done-text">{b.sent}</p>
+        <p className="k-inquiry__done-note">{b.sentNote}</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="k-inquiry reveal">
+      <h3 className="k-inquiry__title">{b.formTitle}</h3>
+      <p className="k-inquiry__sub">{b.formSub}</p>
+
+      <div className="k-inquiry__grid">
+        <AvailabilityCalendar lang={lang} checkin={checkin} checkout={checkout} onPick={onPick} occupied={occupied} />
+
+        <form className="k-inquiry__form" onSubmit={handleSubmit}>
+          <div className="k-inquiry__dates">
+            <div className="k-inquiry__date">
+              <span className="k-inquiry__date-label">{b.fields.ci}</span>
+              <span className="k-inquiry__date-value">{checkin ? fmtYmd(checkin) : "—"}</span>
+            </div>
+            <div className="k-inquiry__date">
+              <span className="k-inquiry__date-label">{b.fields.co}</span>
+              <span className="k-inquiry__date-value">{checkout ? fmtYmd(checkout) : "—"}</span>
+            </div>
+          </div>
+
+          <label className="k-inquiry__field">
+            <span>{b.fields.name} *</span>
+            <input type="text" required value={form.name} onChange={handleField("name")} autoComplete="name" />
+          </label>
+          <label className="k-inquiry__field">
+            <span>{b.fields.email} *</span>
+            <input type="email" required value={form.email} onChange={handleField("email")} autoComplete="email" />
+          </label>
+          <label className="k-inquiry__field">
+            <span>{b.fields.guests}</span>
+            <input type="number" min="1" max="6" value={form.guests} onChange={handleField("guests")} inputMode="numeric" />
+          </label>
+          <label className="k-inquiry__field">
+            <span>{ja ? "電話番号（任意）" : "Phone (optional)"}</span>
+            <input type="tel" value={form.phone} onChange={handleField("phone")} autoComplete="tel" />
+          </label>
+          <label className="k-inquiry__field k-inquiry__field--full">
+            <span>{b.fields.msg}</span>
+            <textarea rows="3" value={form.message} onChange={handleField("message")} placeholder={b.msgPlaceholder} />
+          </label>
+
+          {/* ハニーポット：人には見えない。bot対策 */}
+          <div aria-hidden="true" className="k-inquiry__hp">
+            <label htmlFor="k-website">Website</label>
+            <input type="text" id="k-website" tabIndex="-1" autoComplete="off"
+                   value={form._hp || ""} onChange={(e) => setForm((f) => ({ ...f, _hp: e.target.value }))} />
+          </div>
+
+          {status === "error" && <p className="k-inquiry__error" role="alert">{errMsg}</p>}
+
+          <button type="submit" className="k-inquiry__submit" disabled={status === "sending"}>
+            {status === "sending" ? b.sending : b.submit}
+          </button>
+        </form>
+      </div>
+    </div>
+  );
+}
+
 /* ── Booking ──────────────────────────────────────────────── */
 function BookingSection({ lang }) {
   const c = C[lang];
@@ -1086,6 +1316,8 @@ function BookingSection({ lang }) {
             {b.notes.map((line, i) => <div key={i}>{line}</div>)}
           </div>
         </div>
+
+        <DirectInquiryForm lang={lang} />
       </div>
     </section>
   );
