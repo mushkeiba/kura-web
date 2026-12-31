@@ -1,7 +1,7 @@
 {
   "name": "熊野古道KURA",
   "short_name": "KURA",
-  "description": "神倉山のふもとの一室貸しゲストハウス。",
+  "description": "神倉山のふもとの一棟貸しゲストハウス。",
   "icons": [
     { "src": "logo/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "logo/icon-512.png", "sizes": "512x512", "type": "image/png" }
