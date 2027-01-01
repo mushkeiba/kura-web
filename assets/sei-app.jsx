@@ -645,6 +645,31 @@ const ROOM_IMAGES = [
   { src: "web/interior/room-view.jpg",      ja: "眺め",          en: "View",         zh: "景色" },
 ];
 
+// ── 写真の説明の文字（読み上げと画像検索用。写っている物だけを書く） ──
+const KURA_ALT = {
+  "web/kamikura-shrine/view-1.jpg": ["神倉神社の朱色の社殿の軒先と、眼下に広がる新宮の街と海", "Vermilion eaves of Kamikura Shrine above the town of Shingū and the sea", "神倉神社的朱紅屋簷，以及山下的新宮市街與大海"],
+  "web/kamikura-shrine/view-2.jpg": ["神倉神社の大岩のそばから見下ろす新宮の街並み", "Shingū seen from beside the great rock at Kamikura Shrine", "從神倉神社巨岩旁俯瞰新宮市街"],
+  "web/concept/concept-room-dark.png": ["ベッドとソファを置いた板張りの部屋の線画", "Line drawing of a wood-floored room with a bed and a sofa", "擺放床與沙發的木地板房間線稿"],
+  "web/hayatama/hayatama-torii-gate.jpg": ["熊野速玉大社の朱塗りの鳥居と、木立の中へ続く参道", "Vermilion torii of Kumano Hayatama Taisha and the path into the trees", "熊野速玉大社的朱紅鳥居與通往林間的參道"],
+  "web/nagi-no-yu/nagi-no-yu-bath.jpg": ["なぎの湯の浴室。タイル張りの湯船と富士山の壁絵", "Bathing room of Nagi-no-yu with tiled tubs and a Mt. Fuji wall painting", "Nagi-no-yu 浴室，磁磚浴池與富士山壁畫"],
+  "web/festival/otou-matsuri.jpg": ["御燈祭の夜、鳥居の前で松明を掲げる大勢の上り子", "Crowd holding up burning torches before a torii on the night of the Otō Matsuri", "御燈祭之夜，眾多參加者在鳥居前高舉火把"],
+  "web/kinegadani/kinegadani-shrine.jpg": ["森の中の貴祢谷社。狛犬のあいだを社へ上る石段", "Kinegadani Shrine in the forest, stone steps rising between guardian statues", "林中的貴祢谷社，石階從狛犬之間通往神社"],
+  "web/kinegadani/kinegadani-ritual.jpg": ["貴祢谷社の前に立つ、白衣と緋袴の巫女", "Shrine maiden in white and scarlet before Kinegadani Shrine", "身穿白衣緋袴、站在貴祢谷社前的巫女"],
+  "web/interior/room-overview.jpg": ["ヒノキの床の客室。革のソファとベッド2台", "Guest room with hinoki floors, a leather sofa and two beds", "檜木地板客房，皮沙發與兩張床"],
+  "web/interior/room-living-1.jpg": ["窓ぎわの食卓と椅子、ベッド、ソファ", "Dining table by the window with a bed and a sofa", "窗邊的餐桌椅、床與沙發"],
+  "web/interior/room-bedroom.jpg": ["広く張られたヒノキの床と、奥のソファとベッド", "Wide hinoki floor with the sofa and beds beyond", "寬敞的檜木地板，後方是沙發與床"],
+  "web/interior/room-kitchen.jpg": ["冷蔵庫、電子レンジ、コンロ、流しのあるキッチン", "Kitchen with refrigerator, microwave, stove and sink", "設有冰箱、微波爐、爐具與水槽的廚房"],
+  "web/interior/room-washroom.jpg": ["木枠の丸い鏡が掛かった洗面台", "Washbasin with a wood-framed mirror", "掛有木框鏡子的洗手台"],
+  "web/interior/room-bath.jpg": ["シャワー室", "Shower room", "淋浴間"],
+  "web/interior/room-toilet.jpg": ["お手洗い", "Toilet", "廁所"],
+  "web/interior/room-view.jpg": ["宿の外の眺め。青空と緑の山", "View outside: blue sky and a green hill", "屋外景色，藍天與綠山"],
+};
+function kuraAlt(src, lang) {
+  const a = KURA_ALT[src] || ["", "", ""], l = lang || document.documentElement.lang || "ja";
+  return l === "en" ? a[1] : l.slice(0, 2) === "zh" ? a[2] : a[0];
+}
+window.kuraAlt = kuraAlt;
+
 /* ── helper to render JA/ZH text with phrase wrap, EN as plain ── */
 function L({ lang, children }) {
   if (lang === "ja" || lang === "zh") return <JaP>{children}</JaP>;
@@ -750,7 +775,7 @@ function Hero({ layout = "fullbleed", lang }) {
   return (
     <section className="k-hero" data-hero={layout} id="top">
       <div className="k-hero__media">
-        <img src="web/kamikura-shrine/view-1.jpg" alt="" />
+        <img src="web/kamikura-shrine/view-1.jpg" alt={kuraAlt("web/kamikura-shrine/view-1.jpg", lang)} />
       </div>
       <div className="k-hero__scrim"></div>
       {lang === "ja" && <div className="k-hero__vertical">熊野古道、神倉</div>}
@@ -820,7 +845,7 @@ function RoomSection({ lang, layout = "strip", onOpen }) {
         </div>
 
         <div className="ed-media reveal" onClick={() => onOpen(0)} style={{ cursor: "zoom-in" }}>
-          <img src={ROOM_IMAGES[0].src} alt="" />
+          <img src={ROOM_IMAGES[0].src} alt={kuraAlt(ROOM_IMAGES[0].src, lang)} />
         </div>
 
         <div className="ed-body reveal">
@@ -849,7 +874,7 @@ function RoomSection({ lang, layout = "strip", onOpen }) {
         <div className="k-room__strip" data-rooms={layout} style={{ marginTop: "clamp(40px, 5vw, 70px)" }}>
           {ROOM_IMAGES.map((img, i) => (
             <button key={i} onClick={() => onOpen(i)} aria-label={tri(lang, img.ja, img.en, img.zh)} className={i === 0 ? "is-first" : ""}>
-              <div className="k-room__strip__media"><img src={img.src} alt="" loading="lazy" /></div>
+              <div className="k-room__strip__media"><img src={img.src} alt={kuraAlt(img.src, lang)} loading="lazy" /></div>
               <div className="k-room__strip__cap">
                 <span className="ja">{tri(lang, img.ja, img.en, img.zh)}</span>
                 <span className="i">{String(i + 1).padStart(2, "0")} / {String(ROOM_IMAGES.length).padStart(2, "0")}</span>
@@ -879,7 +904,7 @@ function Lightbox({ open, index, onClose, onPrev, onNext }) {
       <button className="k-lightbox__close" onClick={onClose}>Close</button>
       <button className="k-lightbox__nav prev" onClick={(e) => { e.stopPropagation(); onPrev(); }}>Prev</button>
       <button className="k-lightbox__nav next" onClick={(e) => { e.stopPropagation(); onNext(); }}>Next</button>
-      {open && <img src={ROOM_IMAGES[index].src} alt="" onClick={(e) => e.stopPropagation()} />}
+      {open && <img src={ROOM_IMAGES[index].src} alt={kuraAlt(ROOM_IMAGES[index].src)} onClick={(e) => e.stopPropagation()} />}
     </div>
   );
 }
@@ -900,7 +925,7 @@ function ConceptSection({ lang }) {
         </div>
 
         <div className="ed-media ed-media--dark reveal">
-          <img src="web/concept/concept-room-dark.png" alt="" />
+          <img src="web/concept/concept-room-dark.png" alt={kuraAlt("web/concept/concept-room-dark.png", lang)} />
         </div>
 
         <div className="ed-body reveal">
@@ -958,7 +983,7 @@ function KamikuraBlock({ lang }) {
           <p className="ed-head__lede">{tri(lang, "熊野信仰の発祥地。", "The birthplace of Kumano faith.", "熊野信仰的發源地。")}</p>
         </div>
         <div className="ed-media reveal">
-          <img src="web/kamikura-shrine/view-2.jpg" alt="" style={{ objectPosition: "center 40%" }} />
+          <img src="web/kamikura-shrine/view-2.jpg" alt={kuraAlt("web/kamikura-shrine/view-2.jpg", lang)} style={{ objectPosition: "center 40%" }} />
         </div>
         <div className="ed-body reveal">
           <div className="ed-body__copy">
@@ -991,7 +1016,7 @@ function HayatamaBlock({ lang, onOpenSpecial }) {
           <p className="ed-head__lede">{tri(lang, "熊野三山の一社、世界遺産。", "Three-Mountain Shrine · World Heritage", "熊野三山之一，世界遺產。")}</p>
         </div>
         <div className="ed-media reveal" onClick={() => onOpenSpecial("hayatama")} style={{ cursor: "pointer" }}>
-          <img src="web/hayatama/hayatama-torii-gate.jpg" alt="" style={{ objectPosition: "center 30%" }} />
+          <img src="web/hayatama/hayatama-torii-gate.jpg" alt={kuraAlt("web/hayatama/hayatama-torii-gate.jpg", lang)} style={{ objectPosition: "center 30%" }} />
         </div>
         <div className="ed-body reveal">
           <div className="ed-body__copy">
@@ -1025,7 +1050,7 @@ function NagiBlock({ lang }) {
           <p className="ed-head__lede">{tri(lang, "歩いていける、市民の銭湯。", "The local public bathhouse, on foot.", "步行可達的市民澡堂。")}</p>
         </div>
         <div className="ed-media reveal">
-          <img src="web/nagi-no-yu/nagi-no-yu-bath.jpg" alt="" />
+          <img src="web/nagi-no-yu/nagi-no-yu-bath.jpg" alt={kuraAlt("web/nagi-no-yu/nagi-no-yu-bath.jpg", lang)} />
         </div>
         <div className="ed-body reveal">
           <div className="ed-body__copy">
@@ -1058,7 +1083,7 @@ function OtouBlock({ lang, onOpenSpecial }) {
           <p className="ed-head__lede">{o.date}</p>
         </div>
         <div className="ed-media reveal" onClick={() => onOpenSpecial("otou")} style={{ cursor: "pointer" }}>
-          <img src="web/festival/otou-matsuri.jpg" alt="" />
+          <img src="web/festival/otou-matsuri.jpg" alt={kuraAlt("web/festival/otou-matsuri.jpg", lang)} />
         </div>
         <div className="ed-body reveal">
           <div className="ed-body__copy">
@@ -1088,7 +1113,7 @@ function KinegadaniBlock({ lang, onOpenSpecial }) {
           <p className="ed-head__lede">{k.date}</p>
         </div>
         <div className="ed-media reveal" onClick={() => onOpenSpecial("kinegadani")} style={{ cursor: "pointer" }}>
-          <img src="web/kinegadani/kinegadani-shrine.jpg" alt="" />
+          <img src="web/kinegadani/kinegadani-shrine.jpg" alt={kuraAlt("web/kinegadani/kinegadani-shrine.jpg", lang)} />
         </div>
         <div className="ed-body reveal">
           <div className="ed-body__copy">
@@ -1153,7 +1178,7 @@ function ShopsBlock({ lang }) {
             {cards.map((card, i) => (
               <div key={i} className={"ed-shops__preview-card" + (shownIdx === i ? " is-on" : "")}>
                 <div className="ed-shops__preview-media">
-                  <img src={card.src} alt="" loading="lazy" />
+                  <img src={card.src} alt={card.name} loading="lazy" />
                 </div>
                 <div className="ed-shops__preview-meta">
                   <div className="name">{card.name}</div>
@@ -1173,7 +1198,7 @@ function ShopsBlock({ lang }) {
           {modal && (
             <>
               <div className="ed-shops__modal-media">
-                <img src={modal.src} alt="" />
+                <img src={modal.src} alt={modal.name} />
               </div>
               <div className="ed-shops__modal-body">
                 <h4>{modal.name}</h4>
@@ -1597,7 +1622,7 @@ function SpecialsSection({ lang, onOpenSpecial }) {
           <button key={it.kind} className="k-specials__card reveal" data-tone={it.tone} type="button"
                   onClick={() => onOpenSpecial(it.kind)} style={{ transitionDelay: (i * 0.12) + "s" }}>
             <div className="k-specials__media">
-              <img src={it.img} alt="" loading="lazy" />
+              <img src={it.img} alt={kuraAlt(it.img, lang)} loading="lazy" />
             </div>
             <div className="k-specials__copy">
               <div className="k-specials__card-eyebrow">
@@ -1624,7 +1649,7 @@ function OtouBanner({ lang, onOpen }) {
     <section className="k-otou-banner" aria-label={o.title}>
       <button type="button" className="k-otou-banner__inner reveal" onClick={onOpen}>
         <div className="k-otou-banner__media">
-          <img src="web/festival/otou-matsuri.jpg" alt="" />
+          <img src="web/festival/otou-matsuri.jpg" alt={kuraAlt("web/festival/otou-matsuri.jpg", lang)} />
         </div>
         <div className="k-otou-banner__copy">
           <div className="k-otou-banner__eyebrow">

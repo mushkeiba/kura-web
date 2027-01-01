@@ -11,7 +11,7 @@ function FestivalContent({ lang, onClose }) {
       {/* ── HERO ── */}
       <section className="otou-hero">
         <div className="otou-hero__img">
-          <img src="web/festival/otou-matsuri.jpg" alt="" />
+          <img src="web/festival/otou-matsuri.jpg" alt={window.kuraAlt("web/festival/otou-matsuri.jpg", lang)} />
         </div>
         <div className="otou-hero__scrim"></div>
 
@@ -126,7 +126,7 @@ function FestivalContent({ lang, onClose }) {
         <div className="otou-sec__inner">
           <div className="otou-position">
             <div className="otou-position__media">
-              <img src="web/kamikura-shrine/view-1.jpg" alt="" />
+              <img src="web/kamikura-shrine/view-1.jpg" alt={window.kuraAlt("web/kamikura-shrine/view-1.jpg", lang)} />
             </div>
             <div className="otou-position__copy">
               <div className="otou-prose__index" style={{ marginBottom: 22 }}>
@@ -256,7 +256,7 @@ function KinegadaniContent({ lang, onClose }) {
       {/* HERO */}
       <section className="otou-hero otou-hero--forest">
         <div className="otou-hero__img">
-          <img src="web/kinegadani/kinegadani-shrine.jpg" alt="" />
+          <img src="web/kinegadani/kinegadani-shrine.jpg" alt={window.kuraAlt("web/kinegadani/kinegadani-shrine.jpg", lang)} />
         </div>
         <div className="otou-hero__scrim"></div>
 
@@ -371,7 +371,7 @@ function KinegadaniContent({ lang, onClose }) {
         <div className="otou-sec__inner">
           <div className="otou-position">
             <div className="otou-position__media">
-              <img src="web/kinegadani/kinegadani-ritual.jpg" alt="" />
+              <img src="web/kinegadani/kinegadani-ritual.jpg" alt={window.kuraAlt("web/kinegadani/kinegadani-ritual.jpg", lang)} />
             </div>
             <div className="otou-position__copy">
               <div className="otou-prose__index" style={{ marginBottom: 22 }}>
@@ -513,7 +513,7 @@ function HayatamaContent({ lang, onClose }) {
       {/* HERO */}
       <section className="otou-hero otou-hero--vermillion">
         <div className="otou-hero__img">
-          <img src="web/hayatama/hayatama-torii-gate.jpg" alt="" />
+          <img src="web/hayatama/hayatama-torii-gate.jpg" alt={window.kuraAlt("web/hayatama/hayatama-torii-gate.jpg", lang)} />
         </div>
         <div className="otou-hero__scrim"></div>
 
