@@ -3053,3 +3053,15 @@ body.kura-sei[data-mode="dark"] .ed-media--sketch img {
   .k-film { padding: 64px 0; }
   .k-film__frame { box-shadow: 0 18px 40px -18px rgba(10, 8, 5, 0.35); }
 }
+
+/* ─ 使いやすさ（2027-01-02）: 押す所の大きさ・読める字の大きさ ─ */
+.k-inquiry__field input, .k-inquiry__field textarea { font-size: 16px; }   /* 16px未満だと iPhone が画面を拡大する */
+.k-inquiry__cal-nav { min-width: 44px; min-height: 44px; }
+.k-inquiry__cal-weekdays span { font-size: 12px; }
+.k-inquiry__cal-legend, .k-inquiry__date-label, .k-inquiry__phone-label, .k-book__price .lbl { font-size: 12.5px; }
+.ed-meta__lbl { font-size: 13px; }
+.k-room__strip__cap .i { font-size: 12px; color: var(--ink-soft); }
+@media (max-width: 960px) {
+  footer ul li a { display: inline-block; padding: 8px 0; min-width: 44px; }
+}
+a:focus-visible, button:focus-visible { outline: 2px solid var(--hinoki-deep); outline-offset: 3px; }

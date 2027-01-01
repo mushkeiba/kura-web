@@ -1327,10 +1327,10 @@ function AvailabilityCalendar({ lang, checkin, checkout, onPick, occupied }) {
   return (
     <div className="k-inquiry__cal reveal" data-delay="200">
       <div className="k-inquiry__cal-head">
-        <button type="button" className="k-inquiry__cal-nav" aria-label="prev month"
+        <button type="button" className="k-inquiry__cal-nav" aria-label={tri(lang, "前の月", "Previous month", "上個月")}
                 onClick={() => setViewMonth(addMonths(viewMonth, -1))}>‹</button>
         <span className="k-inquiry__cal-month" key={year + "-" + month}>{monthLabel}</span>
-        <button type="button" className="k-inquiry__cal-nav" aria-label="next month"
+        <button type="button" className="k-inquiry__cal-nav" aria-label={tri(lang, "次の月", "Next month", "下個月")}
                 onClick={() => setViewMonth(addMonths(viewMonth, 1))}>›</button>
       </div>
       <div className="k-inquiry__cal-weekdays">
