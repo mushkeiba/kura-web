@@ -946,6 +946,20 @@ function ConceptSection({ lang }) {
 }
 
 /* ── Intro Film（コンセプト直後の映像セクション）─────────── */
+/* ── 近づいた時だけ読み込む枠（動画・地図） ── */
+function NearFrame({ src, ...rest }) {
+  const ref = useRef(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    if (near) return;
+    if (!("IntersectionObserver" in window)) { setNear(true); return; }
+    const io = new IntersectionObserver((es) => { if (es.some(e => e.isIntersecting)) setNear(true); }, { rootMargin: "600px 0px" });
+    io.observe(ref.current);
+    return () => io.disconnect();
+  }, [near]);
+  return <iframe ref={ref} src={near ? src : undefined} {...rest}></iframe>;
+}
+
 function IntroFilm({ lang }) {
   const VID = "RxxfyDZjkes";
   const src = `https://www.youtube-nocookie.com/embed/${VID}?autoplay=1&mute=1&loop=1&playlist=${VID}&controls=0&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&disablekb=1&fs=0`;
@@ -956,7 +970,7 @@ function IntroFilm({ lang }) {
           <span className="k-film__eyebrow">{tri(lang, "館内の映像", "Film", "館內影片")}</span>
         </div>
         <div className="k-film__frame reveal">
-          <iframe
+          <NearFrame
             src={src}
             title={tri(lang, "館内の映像", "Inn film", "館內影片")}
             allow="autoplay; encrypted-media; picture-in-picture"
@@ -1241,10 +1255,10 @@ function AccessSection({ lang }) {
         </div>
 
         <div className="ed-media reveal" style={{ aspectRatio: "16/8", background: "var(--ink)" }}>
-          <iframe
+          <NearFrame
             src="https://maps.google.com/maps?q=%E5%92%8C%E6%AD%8C%E5%B1%B1%E7%9C%8C%E6%96%B0%E5%AE%AE%E5%B8%82%E5%8D%83%E7%A9%821-8-5&t=&z=15&ie=UTF8&iwloc=&output=embed"
             loading="lazy" title="map"
-            style={{ width: "100%", height: "100%", border: 0, filter: "grayscale(.3) contrast(1.02)" }}></iframe>
+            style={{ width: "100%", height: "100%", border: 0, filter: "grayscale(.3) contrast(1.02)" }} />
           <div className="ed-media__cap" style={{ background: "var(--paper)", color: "var(--ink)", borderLeft: "3px solid var(--vermillion)", paddingLeft: 12 }}>
             {a.pin[0]} · {a.pin[1]}
           </div>
