@@ -47,7 +47,7 @@ function FestivalContent({ lang, onClose }) {
               <strong>2 / 6</strong>
               {ja ? "毎年二月六日 夜" : "Every February 6, at night"}
             </div>
-            <div>{ja ? "国指定 重要無形民俗文化財" : "Important Intangible Folk Property"}</div>
+            <div>{ja ? "国指定 重要無形民俗文化財" : "Important Intangible Folk Cultural Property"}</div>
           </div>
         </div>
       </section>
@@ -336,7 +336,7 @@ function KinegadaniContent({ lang, onClose }) {
               </p>
               <p>{ja
                 ? "約2,000年前には三所権現が熊野本宮へ遷座しました。さらに約1,900年前、熊野神が新宮へ移る際に、鵜殿の諸手船が神船を先導したと伝えられ、これが熊野速玉大社・御船祭の起源とも言われます。"
-                : "About 2,000 years ago, the three deities moved on to Kumano Hongū. Then about 1,900 years ago, when the Kumano god moved to Shingū, the morote-bune of Udono are said to have led the divine vessel — the origin of the Mifune Festival at Kumano Hayatama Shrine."}
+                : "About 2,000 years ago, the three deities moved on to Kumano Hongū. Then about 1,900 years ago, when the Kumano god moved to Shingū, the morote-bune of Udono are said to have led the divine vessel — the origin of the Mifune Festival at Kumano Hayatama-Taisha."}
               </p>
               <p className="muted">{ja
                 ? "紀宝町指定文化財 / Designated cultural property of Kihō Town."
@@ -354,7 +354,7 @@ function KinegadaniContent({ lang, onClose }) {
               <h3>{ja ? "静かな森のなかへ。" : "A quiet forest visit."}</h3>
               <p>{ja
                 ? "三重県南牟婁郡紀宝町に鎮座しています。森のなかの石段を登った先に、社殿があります。"
-                : "Located in Kihō Town, Minamimuro District, Mie. The shrine stands at the top of a stone stair through the forest."}
+                : "Located in Kihō Town, Minamimuro District, Mie. The shrine stands at the top of a stone stairway through the forest."}
               </p>
               <p className="muted">{ja
                 ? "※詳しいアクセス・駐車場・参拝の作法は、現地にてご確認ください。"
@@ -575,7 +575,7 @@ function HayatamaContent({ lang, onClose }) {
               <div className="otou-prose__pull">
                 {ja
                   ? "2004年7月、世界遺産「紀伊山地の霊場と参詣道」の構成資産として登録されました。"
-                  : "In July 2004 it was registered as part of the UNESCO World Heritage Sites and Pilgrimage Routes in the Kii Mountain Range."}
+                  : "In July 2004 it was inscribed on the UNESCO World Heritage List as part of the Sacred Sites and Pilgrimage Routes in the Kii Mountain Range."}
               </div>
             </div>
           </article>
@@ -593,7 +593,7 @@ function HayatamaContent({ lang, onClose }) {
               </p>
               <p>{ja
                 ? "ナギの木は夫婦円満・縁結びのご利益で知られ、葉を護符として持ち帰る参拝者も多くおられます。"
-                : "The tree is associated with marital harmony and the tying of fates. Visitors often take a leaf home as a charm."}
+                : "The tree is associated with marital harmony and matchmaking. Visitors often take a leaf home as a charm."}
               </p>
               <p>{ja
                 ? "境内の熊野神宝館（1957年築）には、室町時代に奉納された蒔絵手箱や檜扇などの神宝、約一千二百点が収められています。"

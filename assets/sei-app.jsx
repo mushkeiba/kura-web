@@ -342,7 +342,7 @@ const C = {
       featureDist: "5 minutes on foot",
       nagiTitle: "Nagi-no-yu",
       nagiLabel: "Bath · Public sentō",
-      nagiBody: "Nagi-no-yu is Shingū's public bathhouse. After a night without dinner at the inn, walk over for a soak — an old-style sentō with a Mt. Fuji wall painting.",
+      nagiBody: "Nagi-no-yu is Shingū's public bathhouse. Our stays are room-only, so in the evening, walk over to the local bath: an old-style sentō with a Mt. Fuji wall painting.",
       nagiDist: "15 min walk",
       nagiHours: "16:00–21:00 (Nov–Mar 15:30–20:30)",
       nagiClosed: "Closed Sundays · Jan 1, 3, 4",
@@ -368,7 +368,7 @@ const C = {
         },
         {
           label: "Bus", letter: "Bus",
-          head: "Kamikura-jinja-mae stop (Kumano Goboh Nankai Bus)",
+          head: "Kamikura-jinja-mae stop (Kumano Gobo Nankai Bus)",
           body: "The bus stop is right beside the inn. Fares are around ¥200–300.",
           table: true
         },
@@ -1013,7 +1013,7 @@ function HayatamaBlock({ lang, onOpenSpecial }) {
             <div className="ed-head__num"><span className="num">04</span><span className="sep">/</span>Hayatama-Taisha</div>
             <h2 className="ed-head__ja">{tri(lang, "熊野速玉大社", "Hayatama-Taisha", "熊野速玉大社")}</h2>
           </div>
-          <p className="ed-head__lede">{tri(lang, "熊野三山の一社、世界遺産。", "Three-Mountain Shrine · World Heritage", "熊野三山之一，世界遺產。")}</p>
+          <p className="ed-head__lede">{tri(lang, "熊野三山の一社、世界遺産。", "One of the three Kumano Grand Shrines · World Heritage", "熊野三山之一，世界遺產。")}</p>
         </div>
         <div className="ed-media reveal" onClick={() => onOpenSpecial("hayatama")} style={{ cursor: "pointer" }}>
           <img loading="lazy" src="/web/hayatama/hayatama-torii-gate.jpg" alt={kuraAlt("/web/hayatama/hayatama-torii-gate.jpg", lang)} style={{ objectPosition: "center 30%" }} />
@@ -1259,7 +1259,7 @@ function AccessSection({ lang }) {
                 <p style={{ fontSize: 14, lineHeight: 1.85, color: "var(--ink-soft)", margin: 0 }}><L lang={lang}>{row.body}</L></p>
                 {row.table && (
                   <p style={{ fontSize: 13, lineHeight: 1.8, color: "var(--ink-soft)", margin: "10px 0 0" }}>
-                    {tri(lang, "運行時刻は熊野御坊南海バスの公式時刻表をご確認ください。", "Please check the official Kumakou bus timetable for departure times.", "詳細發車時刻請參閱熊野御坊南海巴士官方時刻表。")}
+                    {tri(lang, "運行時刻は熊野御坊南海バスの公式時刻表をご確認ください。", "Please check the official Kumano Gobo Nankai Bus timetable for departure times.", "詳細發車時刻請參閱熊野御坊南海巴士官方時刻表。")}
                   </p>
                 )}
               </div>
