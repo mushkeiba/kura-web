@@ -84,10 +84,10 @@ const C = {
         lede: "〒647-0015 和歌山県新宮市千穂1-8-5"
       },
       book: {
-        index: "06 / 予約",
+        index: "10 / 予約",
         title: "ご予約",
         titleEn: "Reserve",
-        lede: "Airbnbからのご予約、または直接のお問い合わせを承ります。"
+        lede: "Airbnb・Booking.comからのご予約、または直接のお問い合わせを承ります。"
       }
     },
     room: {
@@ -224,7 +224,7 @@ const C = {
       location: "所在地",
       sitemap: "サイトマップ",
       contact: "ご連絡先",
-      cred: "© 2026 熊野古道KURA",
+      cred: "© 2027 熊野古道KURA",
       tagline: "新宮にて。",
       licenseLabel: "営業情報",
       licenseType: "旅館業（簡易宿所）",
@@ -283,10 +283,10 @@ const C = {
         lede: "1-8-5 Senbo, Shingū, Wakayama 647-0015, Japan"
       },
       book: {
-        index: "06 / Reserve",
+        index: "10 / Reserve",
         title: "Reserve",
         titleEn: "ご予約",
-        lede: "Reserve via Airbnb, or send us a direct enquiry."
+        lede: "Reserve via Airbnb or Booking.com, or send us a direct enquiry."
       }
     },
     room: {
@@ -423,7 +423,7 @@ const C = {
       location: "Location",
       sitemap: "Sitemap",
       contact: "Contact",
-      cred: "© 2026 Kumano Kodō KURA",
+      cred: "© 2027 Kumano Kodō KURA",
       tagline: "Shingū, Japan.",
       licenseLabel: "Business License",
       licenseType: "Inn Business Act – Simple Lodging",
@@ -482,10 +482,10 @@ const C = {
         lede: "〒647-0015 日本和歌山縣新宮市千穗1-8-5"
       },
       book: {
-        index: "06 / 預訂",
+        index: "10 / 預訂",
         title: "立即預訂",
         titleEn: "ご予約",
-        lede: "歡迎透過Airbnb預訂，或直接向我們洽詢。"
+        lede: "歡迎透過Airbnb或Booking.com預訂，或直接向我們洽詢。"
       }
     },
     room: {
@@ -622,7 +622,7 @@ const C = {
       location: "所在地",
       sitemap: "網站地圖",
       contact: "聯絡方式",
-      cred: "© 2026 熊野古道KURA",
+      cred: "© 2027 熊野古道KURA",
       tagline: "於新宮。",
       licenseLabel: "營業資訊",
       licenseType: "旅館業（簡易旅宿）",
@@ -1435,7 +1435,7 @@ function DirectInquiryForm({ lang }) {
         }}
       >
         <span className="k-inquiry__phone-label">{b.telLabel}</span>
-        <span className="k-inquiry__phone-num">090ー1484ー0536</span>
+        <span className="k-inquiry__phone-num">090-1484-0536</span>
       </a>
       <div className="k-inquiry__or reveal" data-delay="150"><span>{b.orForm}</span></div>
 
@@ -1683,7 +1683,7 @@ function Footer({ lang }) {
         <div>
           <h6>{f.contact}</h6>
           <ul>
-            <li><a href="tel:+819014840536">090 – 1484 – 0536</a></li>
+            <li><a href="tel:+819014840536">090-1484-0536</a></li>
             <li><ObfuscatedEmail /></li>
           </ul>
         </div>
@@ -1780,15 +1780,55 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 }/*EDITMODE-END*/;
 
 /* ── App ──────────────────────────────────────────────────── */
+// ── 番地（URL）の読み書き ─────────────────────────────
+// 特設ページ: /otou-matsuri/ /hayatama/ /kinegadani/ （それぞれ index.html あり）
+// 言語: ?lang=en | ?lang=zh （日本語は何も付けない）
+const KURA_PAGE_PATH = { otou: "otou-matsuri", hayatama: "hayatama", kinegadani: "kinegadani" };
+const KURA_TITLES = {
+  top: { ja: "熊野古道KURA｜神倉山のふもとのゲストハウス", en: "Kumano Kodo KURA | Guesthouse at the foot of Mt. Kamikura, Shingu", zh: "熊野古道KURA｜神倉山山腳下的旅宿" },
+  otou: { ja: "御燈祭（2月6日）｜神倉神社の火祭りと熊野古道KURA", en: "Oto Matsuri Fire Festival (Feb 6) | Kumano Kodo KURA", zh: "御燈祭（2月6日）｜熊野古道KURA" },
+  hayatama: { ja: "熊野速玉大社｜熊野古道KURAから歩いて", en: "Kumano Hayatama Taisha | Kumano Kodo KURA", zh: "熊野速玉大社｜熊野古道KURA" },
+  kinegadani: { ja: "貴祢谷社｜熊野の神が移ったと伝わる古社｜熊野古道KURA", en: "Kinegadani Shrine | Kumano Kodo KURA", zh: "貴祢谷社｜熊野古道KURA" },
+};
+function kuraReadUrl() {
+  const q = new URLSearchParams(window.location.search);
+  let lang = q.get("lang"); if (lang !== "en" && lang !== "zh") lang = "ja";
+  const seg = window.location.pathname.replace(/^\/+|\/+$/g, "").split("/").pop();
+  let page = null;
+  Object.keys(KURA_PAGE_PATH).forEach((k) => { if (KURA_PAGE_PATH[k] === seg) page = k; });
+  if (!page && window.__KURA_INIT && window.__KURA_INIT.page) page = window.__KURA_INIT.page;
+  return { lang, page };
+}
+function kuraWriteUrl(st, push) {
+  try {
+    const path = st.page ? "/" + KURA_PAGE_PATH[st.page] + "/" : "/";
+    const url = path + (st.lang && st.lang !== "ja" ? "?lang=" + st.lang : "");
+    if (url === window.location.pathname + window.location.search) return;
+    window.history[push ? "pushState" : "replaceState"]({}, "", url);
+  } catch (e) {}
+}
+
 function App() {
   const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
-  const [lang, setLang] = useState("ja");
+  const [lang, setLangState] = useState(() => kuraReadUrl().lang);
   const [lbOpen, setLbOpen] = useState(false);
   const [lbIndex, setLbIndex] = useState(0);
-  const [specialOpen, setSpecialOpen] = useState(null); // null | "otou" | "kinegadani"
+  const [specialOpen, setSpecialOpen] = useState(() => kuraReadUrl().page); // null | "otou" | "hayatama" | "kinegadani"
   const [menuOpen, setMenuOpen] = useState(false);
-  const closeSpecial = () => setSpecialOpen(null);
-  const openSpecial = (kind) => setSpecialOpen(kind);
+  // 番地（URL）と画面をそろえる: 特設ページと言語を番地に出し、戻るボタンで閉じられるようにする
+  const setLang = (l) => { setLangState(l); kuraWriteUrl({ lang: l, page: specialOpen }, false); };
+  const closeSpecial = () => { setSpecialOpen(null); kuraWriteUrl({ lang, page: null }, true); };
+  const openSpecial = (kind) => { setSpecialOpen(kind); kuraWriteUrl({ lang, page: kind }, true); };
+  useEffect(() => {
+    const onPop = () => { const u = kuraReadUrl(); setSpecialOpen(u.page); setLangState(u.lang); };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+  useEffect(() => {
+    document.documentElement.lang = lang === "zh" ? "zh-Hant" : lang;
+    const tt = KURA_TITLES[specialOpen || "top"] || KURA_TITLES.top;
+    document.title = tt[lang] || tt.ja;
+  }, [lang, specialOpen]);
 
   useReveal();
 
