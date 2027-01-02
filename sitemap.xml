@@ -1,27 +1,87 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://kumano-kodo-kura.com/</loc>
-    <lastmod>2026-06-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kumano-kodo-kura.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kumano-kodo-kura.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://kumano-kodo-kura.com/zh/"/>
+  </url>
+  <url>
+    <loc>https://kumano-kodo-kura.com/en/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kumano-kodo-kura.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kumano-kodo-kura.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://kumano-kodo-kura.com/zh/"/>
+  </url>
+  <url>
+    <loc>https://kumano-kodo-kura.com/zh/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kumano-kodo-kura.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kumano-kodo-kura.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://kumano-kodo-kura.com/zh/"/>
   </url>
   <url>
     <loc>https://kumano-kodo-kura.com/otou-matsuri/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kumano-kodo-kura.com/otou-matsuri/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kumano-kodo-kura.com/en/otou-matsuri/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://kumano-kodo-kura.com/zh/otou-matsuri/"/>
+  </url>
+  <url>
+    <loc>https://kumano-kodo-kura.com/en/otou-matsuri/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kumano-kodo-kura.com/otou-matsuri/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kumano-kodo-kura.com/en/otou-matsuri/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://kumano-kodo-kura.com/zh/otou-matsuri/"/>
+  </url>
+  <url>
+    <loc>https://kumano-kodo-kura.com/zh/otou-matsuri/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kumano-kodo-kura.com/otou-matsuri/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kumano-kodo-kura.com/en/otou-matsuri/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://kumano-kodo-kura.com/zh/otou-matsuri/"/>
   </url>
   <url>
     <loc>https://kumano-kodo-kura.com/hayatama/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kumano-kodo-kura.com/hayatama/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kumano-kodo-kura.com/en/hayatama/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://kumano-kodo-kura.com/zh/hayatama/"/>
+  </url>
+  <url>
+    <loc>https://kumano-kodo-kura.com/en/hayatama/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kumano-kodo-kura.com/hayatama/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kumano-kodo-kura.com/en/hayatama/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://kumano-kodo-kura.com/zh/hayatama/"/>
+  </url>
+  <url>
+    <loc>https://kumano-kodo-kura.com/zh/hayatama/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kumano-kodo-kura.com/hayatama/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kumano-kodo-kura.com/en/hayatama/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://kumano-kodo-kura.com/zh/hayatama/"/>
   </url>
   <url>
     <loc>https://kumano-kodo-kura.com/kinegadani/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kumano-kodo-kura.com/kinegadani/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kumano-kodo-kura.com/en/kinegadani/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://kumano-kodo-kura.com/zh/kinegadani/"/>
+  </url>
+  <url>
+    <loc>https://kumano-kodo-kura.com/en/kinegadani/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kumano-kodo-kura.com/kinegadani/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kumano-kodo-kura.com/en/kinegadani/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://kumano-kodo-kura.com/zh/kinegadani/"/>
+  </url>
+  <url>
+    <loc>https://kumano-kodo-kura.com/zh/kinegadani/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kumano-kodo-kura.com/kinegadani/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kumano-kodo-kura.com/en/kinegadani/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://kumano-kodo-kura.com/zh/kinegadani/"/>
   </url>
 </urlset>

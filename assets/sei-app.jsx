@@ -1835,7 +1835,6 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 /* ── App ──────────────────────────────────────────────────── */
 // ── 番地（URL）の読み書き ─────────────────────────────
 // 特設ページ: /otou-matsuri/ /hayatama/ /kinegadani/ （それぞれ index.html あり）
-// 言語: ?lang=en | ?lang=zh （日本語は何も付けない）
 const KURA_PAGE_PATH = { otou: "otou-matsuri", hayatama: "hayatama", kinegadani: "kinegadani" };
 const KURA_TITLES = {
   top: { ja: "熊野古道KURA｜神倉山のふもとのゲストハウス", en: "Kumano Kodo KURA | Guesthouse at the foot of Mt. Kamikura, Shingu", zh: "熊野古道KURA｜神倉山山腳下的旅宿" },
@@ -1843,20 +1842,20 @@ const KURA_TITLES = {
   hayatama: { ja: "熊野速玉大社｜熊野古道KURAから歩いて", en: "Kumano Hayatama Taisha | Kumano Kodo KURA", zh: "熊野速玉大社｜熊野古道KURA" },
   kinegadani: { ja: "貴祢谷社｜熊野の神が移ったと伝わる古社｜熊野古道KURA", en: "Kinegadani Shrine | Kumano Kodo KURA", zh: "貴祢谷社｜熊野古道KURA" },
 };
+// 番地: 日本語 /  英語 /en/  中国語 /zh/ （特設ページは /en/otou-matsuri/ など）。昔の ?lang=en も読める
 function kuraReadUrl() {
   const q = new URLSearchParams(window.location.search);
-  let lang = q.get("lang"); if (lang !== "en" && lang !== "zh") lang = "ja";
-  const seg = window.location.pathname.replace(/^\/+|\/+$/g, "").split("/").pop();
+  const seg = window.location.pathname.split("/").filter(Boolean);
+  let lang = seg[0] === "en" || seg[0] === "zh" ? seg.shift() : q.get("lang");
+  if (lang !== "en" && lang !== "zh") lang = "ja";
   let page = null;
-  Object.keys(KURA_PAGE_PATH).forEach((k) => { if (KURA_PAGE_PATH[k] === seg) page = k; });
-  if (!page && window.__KURA_INIT && window.__KURA_INIT.page) page = window.__KURA_INIT.page;
+  Object.keys(KURA_PAGE_PATH).forEach((k) => { if (KURA_PAGE_PATH[k] === seg[0]) page = k; });
   return { lang, page };
 }
 function kuraWriteUrl(st, push) {
   try {
-    const path = st.page ? "/" + KURA_PAGE_PATH[st.page] + "/" : "/";
-    const url = path + (st.lang && st.lang !== "ja" ? "?lang=" + st.lang : "");
-    if (url === window.location.pathname + window.location.search) return;
+    const url = (st.lang && st.lang !== "ja" ? "/" + st.lang : "") + (st.page ? "/" + KURA_PAGE_PATH[st.page] + "/" : "/");
+    if (url === window.location.pathname && !window.location.search) return;
     window.history[push ? "pushState" : "replaceState"]({}, "", url);
   } catch (e) {}
 }
