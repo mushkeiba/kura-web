@@ -119,21 +119,21 @@ const C = {
         title: "神倉神社まで徒歩約5分",
         body: "熊野古道のはじまりの地とされる神倉神社まで、徒歩でおよそ5分。古道歩きの拠点としてお使いいただけます。",
         meta: "徒歩約5分",
-        img: "/web/kamikura-shrine/view-1.jpg"
+        img: "/web/kamikura-shrine/view-1.webp"
       },
       {
         num: "02",
         title: "ひのきの床板",
         body: "床を全面ヒノキに張り替えました。素足でも過ごしやすく、足音が柔らかに響きます。",
         meta: "全面張替済",
-        img: "/web/interior/room-living-1.jpg"
+        img: "/web/interior/room-living-1.webp"
       },
       {
         num: "03",
         title: "1日1組の貸切",
         body: "1室まるごとをご予約のお客様だけでご利用いただけます。最大5〜6名様までご対応可能です。",
         meta: "5〜6名様",
-        img: "/web/interior/room-overview.jpg"
+        img: "/web/interior/room-overview.webp"
       }
     ],
     nearby: {
@@ -149,14 +149,14 @@ const C = {
       nagiClosed: "日曜・1/1・1/3・1/4休",
       nagiPrice: "大人 400円 / 中人 140円 / 小人 80円",
       cards: [
-        { src: "/web/nearby/restaurant-tanukiya.jpg", name: "たぬき屋",          dist: "徒歩2分",   desc: "うどん・そば・めはり寿司",  addr: "和歌山県新宮市千穂1-1-50",   tel: "0735-22-2978", hours: "11:00–20:00",        closed: "水曜休" },
-        { src: "/web/nearby/restaurant-yokaya.jpg",   name: "陽香屋",          dist: "徒歩2分",   desc: "ラーメン・深夜2時まで",   addr: "和歌山県新宮市千穂2-4-17",   tel: "0735-21-7920", hours: "11:30–13:30 / 17:30–2:00", closed: "月曜休" },
-        { src: "/web/nearby/restaurant-matsusaka.jpg", name: "ビフテキ松坂",     dist: "徒歩10分",  desc: "ステーキ・夜のみ",      addr: "和歌山県新宮市大橋通4-1-13", tel: "0735-22-9468", hours: "17:00–21:00",        closed: "—" },
-        { src: "/web/nearby/restaurant-manten.jpg",   name: "まんてん",           dist: "徒歩12分",  desc: "お好み焼き・鉄板焼き",       addr: "和歌山県新宮市新宮542-1",      tel: "0735-23-9277", hours: "—",                    closed: "日曜休" },
-        { src: "/web/nearby/naka-kori.jpg",           name: "仲氷店",            dist: "徒歩7分",   desc: "かき氷・年中無休",          addr: "和歌山県新宮市仲之町2-2-21",  tel: "—",            hours: "日中",                closed: "年中無休" },
-        { src: "/web/nearby/familymart.jpg",          name: "ファミリーマート 千穂三丁目店", dist: "徒歩3分", desc: "コンビニ、24時間",     addr: "和歌山県新宮市千穂3丁目",      tel: "—",            hours: "24時間",             closed: "—" },
-        { src: "/web/nearby/shop-organic-marche.jpg", name: "自然食品 コケコッコ",  dist: "徒歩3分",   desc: "無農薬野菜・天然酵母パン", addr: "和歌山県新宮市千穂1-1-45",   tel: "0735-23-0423", hours: "—",                    closed: "—" },
-        { src: "/web/nearby/shop-liquor.jpg",         name: "堀酒店",            dist: "徒歩4分",   desc: "酒店・地酒",            addr: "和歌山県新宮市千穂1-8-13",   tel: "0735-22-5353", hours: "～19:00",              closed: "—" }
+        { src: "/web/nearby/restaurant-tanukiya.webp", name: "たぬき屋",          dist: "徒歩2分",   desc: "うどん・そば・めはり寿司",  addr: "和歌山県新宮市千穂1-1-50",   tel: "0735-22-2978", hours: "11:00–20:00",        closed: "水曜休" },
+        { src: "/web/nearby/restaurant-yokaya.webp",   name: "陽香屋",          dist: "徒歩2分",   desc: "ラーメン・深夜2時まで",   addr: "和歌山県新宮市千穂2-4-17",   tel: "0735-21-7920", hours: "11:30–13:30 / 17:30–2:00", closed: "月曜休" },
+        { src: "/web/nearby/restaurant-matsusaka.webp", name: "ビフテキ松坂",     dist: "徒歩10分",  desc: "ステーキ・夜のみ",      addr: "和歌山県新宮市大橋通4-1-13", tel: "0735-22-9468", hours: "17:00–21:00",        closed: "—" },
+        { src: "/web/nearby/restaurant-manten.webp",   name: "まんてん",           dist: "徒歩12分",  desc: "お好み焼き・鉄板焼き",       addr: "和歌山県新宮市新宮542-1",      tel: "0735-23-9277", hours: "—",                    closed: "日曜休" },
+        { src: "/web/nearby/naka-kori.webp",           name: "仲氷店",            dist: "徒歩7分",   desc: "かき氷・年中無休",          addr: "和歌山県新宮市仲之町2-2-21",  tel: "—",            hours: "日中",                closed: "年中無休" },
+        { src: "/web/nearby/familymart.webp",          name: "ファミリーマート 千穂三丁目店", dist: "徒歩3分", desc: "コンビニ、24時間",     addr: "和歌山県新宮市千穂3丁目",      tel: "—",            hours: "24時間",             closed: "—" },
+        { src: "/web/nearby/shop-organic-marche.webp", name: "自然食品 コケコッコ",  dist: "徒歩3分",   desc: "無農薬野菜・天然酵母パン", addr: "和歌山県新宮市千穂1-1-45",   tel: "0735-23-0423", hours: "—",                    closed: "—" },
+        { src: "/web/nearby/shop-liquor.webp",         name: "堀酒店",            dist: "徒歩4分",   desc: "酒店・地酒",            addr: "和歌山県新宮市千穂1-8-13",   tel: "0735-22-5353", hours: "～19:00",              closed: "—" }
       ]
     },
     access: {
@@ -319,21 +319,21 @@ const C = {
         title: "5 minutes to Kamikura Shrine",
         body: "About a five-minute walk to Kamikura Shrine, said to be the starting point of the Kumano Kodō. A natural base for the pilgrimage.",
         meta: "≈ 5 min walk",
-        img: "/web/kamikura-shrine/view-1.jpg"
+        img: "/web/kamikura-shrine/view-1.webp"
       },
       {
         num: "02",
         title: "Hinoki wood floors",
         body: "All floors have been re-laid in hinoki. Pleasant underfoot, even barefoot.",
         meta: "100% renewed",
-        img: "/web/interior/room-living-1.jpg"
+        img: "/web/interior/room-living-1.webp"
       },
       {
         num: "03",
         title: "One party per day",
         body: "The whole room is yours alone — up to five or six guests per booking, no shared spaces, no compromise.",
         meta: "Up to 6 guests",
-        img: "/web/interior/room-overview.jpg"
+        img: "/web/interior/room-overview.webp"
       }
     ],
     nearby: {
@@ -349,14 +349,14 @@ const C = {
       nagiClosed: "Closed Sundays · Jan 1, 3, 4",
       nagiPrice: "Adults ¥400 / Ages 6–12 ¥140 / under 6 ¥80",
       cards: [
-        { src: "/web/nearby/restaurant-tanukiya.jpg", name: "Tanukiya",         dist: "2 min walk",  desc: "Udon, soba, mehari-zushi", addr: "1-1-50 Senbo, Shingū",        tel: "0735-22-2978", hours: "11:00–20:00",        closed: "Wed" },
-        { src: "/web/nearby/restaurant-yokaya.jpg",   name: "Yōkaya",          dist: "2 min walk",  desc: "Ramen, until 2 am",       addr: "2-4-17 Senbo, Shingū",        tel: "0735-21-7920", hours: "11:30–13:30 / 17:30–2:00", closed: "Mon" },
-        { src: "/web/nearby/restaurant-matsusaka.jpg", name: "Matsusaka",       dist: "10 min walk", desc: "Steak, dinner only",      addr: "4-1-13 Ōhashi-dōri, Shingū", tel: "0735-22-9468", hours: "17:00–21:00",        closed: "—" },
-        { src: "/web/nearby/naka-kori.jpg",           name: "Naka-kōri-ten",     dist: "7 min walk",  desc: "Shaved ice, open year-round", addr: "2-2-21 Nakanochō, Shingū",   tel: "—",            hours: "Daytime",            closed: "Open daily" },
-        { src: "/web/nearby/restaurant-manten.jpg",   name: "Manten",           dist: "12 min walk", desc: "Okonomiyaki",             addr: "542-1 Shingū, Shingū",       tel: "0735-23-9277", hours: "—",                    closed: "Sun" },
-        { src: "/web/nearby/familymart.jpg",          name: "FamilyMart Senbo 3-chome", dist: "3 min walk", desc: "Convenience, 24h",  addr: "Senbo 3-chōme, Shingū",       tel: "—",            hours: "24h",                  closed: "—" },
-        { src: "/web/nearby/shop-organic-marche.jpg", name: "Cocekokko",        dist: "3 min walk",  desc: "Organic produce & bakery", addr: "1-1-45 Senbo, Shingū",       tel: "0735-23-0423", hours: "—",                    closed: "—" },
-        { src: "/web/nearby/shop-liquor.jpg",         name: "Hori Sake Shop",    dist: "4 min walk",  desc: "Local sake & spirits",    addr: "1-8-13 Senbo, Shingū",       tel: "0735-22-5353", hours: "– 19:00",            closed: "—" }
+        { src: "/web/nearby/restaurant-tanukiya.webp", name: "Tanukiya",         dist: "2 min walk",  desc: "Udon, soba, mehari-zushi", addr: "1-1-50 Senbo, Shingū",        tel: "0735-22-2978", hours: "11:00–20:00",        closed: "Wed" },
+        { src: "/web/nearby/restaurant-yokaya.webp",   name: "Yōkaya",          dist: "2 min walk",  desc: "Ramen, until 2 am",       addr: "2-4-17 Senbo, Shingū",        tel: "0735-21-7920", hours: "11:30–13:30 / 17:30–2:00", closed: "Mon" },
+        { src: "/web/nearby/restaurant-matsusaka.webp", name: "Matsusaka",       dist: "10 min walk", desc: "Steak, dinner only",      addr: "4-1-13 Ōhashi-dōri, Shingū", tel: "0735-22-9468", hours: "17:00–21:00",        closed: "—" },
+        { src: "/web/nearby/naka-kori.webp",           name: "Naka-kōri-ten",     dist: "7 min walk",  desc: "Shaved ice, open year-round", addr: "2-2-21 Nakanochō, Shingū",   tel: "—",            hours: "Daytime",            closed: "Open daily" },
+        { src: "/web/nearby/restaurant-manten.webp",   name: "Manten",           dist: "12 min walk", desc: "Okonomiyaki",             addr: "542-1 Shingū, Shingū",       tel: "0735-23-9277", hours: "—",                    closed: "Sun" },
+        { src: "/web/nearby/familymart.webp",          name: "FamilyMart Senbo 3-chome", dist: "3 min walk", desc: "Convenience, 24h",  addr: "Senbo 3-chōme, Shingū",       tel: "—",            hours: "24h",                  closed: "—" },
+        { src: "/web/nearby/shop-organic-marche.webp", name: "Cocekokko",        dist: "3 min walk",  desc: "Organic produce & bakery", addr: "1-1-45 Senbo, Shingū",       tel: "0735-23-0423", hours: "—",                    closed: "—" },
+        { src: "/web/nearby/shop-liquor.webp",         name: "Hori Sake Shop",    dist: "4 min walk",  desc: "Local sake & spirits",    addr: "1-8-13 Senbo, Shingū",       tel: "0735-22-5353", hours: "– 19:00",            closed: "—" }
       ]
     },
     access: {
@@ -519,21 +519,21 @@ const C = {
         title: "步行約5分鐘至神倉神社",
         body: "步行約5分鐘即可抵達傳說中熊野古道起點的神倉神社，是探訪古道的絕佳據點。",
         meta: "步行約5分鐘",
-        img: "/web/kamikura-shrine/view-1.jpg"
+        img: "/web/kamikura-shrine/view-1.webp"
       },
       {
         num: "02",
         title: "檜木地板",
         body: "地板已全面重新鋪設為檜木材質，赤腳踩踏也十分舒適，腳步聲亦格外柔和。",
         meta: "全面翻新",
-        img: "/web/interior/room-living-1.jpg"
+        img: "/web/interior/room-living-1.webp"
       },
       {
         num: "03",
         title: "一日一組獨享",
         body: "整間客房僅供預訂的客人使用，最多可容納5〜6位貴賓。",
         meta: "最多6位",
-        img: "/web/interior/room-overview.jpg"
+        img: "/web/interior/room-overview.webp"
       }
     ],
     nearby: {
@@ -549,14 +549,14 @@ const C = {
       nagiClosed: "週日、1/1、1/3、1/4公休",
       nagiPrice: "大人400日圓 / 中人140日圓 / 小孩80日圓",
       cards: [
-        { src: "/web/nearby/restaurant-tanukiya.jpg", name: "狸屋",             dist: "步行2分鐘",  desc: "烏龍麵・蕎麥麵・目張壽司",   addr: "日本和歌山縣新宮市千穗1-1-50",   tel: "0735-22-2978", hours: "11:00–20:00",        closed: "週三公休" },
-        { src: "/web/nearby/restaurant-yokaya.jpg",   name: "陽香屋",           dist: "步行2分鐘",  desc: "拉麵・營業至凌晨2點",       addr: "日本和歌山縣新宮市千穗2-4-17",   tel: "0735-21-7920", hours: "11:30–13:30 / 17:30–2:00", closed: "週一公休" },
-        { src: "/web/nearby/restaurant-matsusaka.jpg", name: "松坂牛排",        dist: "步行10分鐘", desc: "牛排・僅晚間營業",         addr: "日本和歌山縣新宮市大橋通4-1-13", tel: "0735-22-9468", hours: "17:00–21:00",        closed: "—" },
-        { src: "/web/nearby/restaurant-manten.jpg",   name: "萬天",             dist: "步行12分鐘", desc: "大阪燒・鐵板燒",           addr: "日本和歌山縣新宮市新宮542-1",    tel: "0735-23-9277", hours: "—",                    closed: "週日公休" },
-        { src: "/web/nearby/naka-kori.jpg",           name: "仲冰店",           dist: "步行7分鐘",  desc: "刨冰・全年無休",           addr: "日本和歌山縣新宮市仲之町2-2-21", tel: "—",            hours: "白天營業",           closed: "全年無休" },
-        { src: "/web/nearby/familymart.jpg",          name: "全家便利商店 千穗三丁目店", dist: "步行3分鐘", desc: "便利商店，24小時",      addr: "日本和歌山縣新宮市千穗3丁目",     tel: "—",            hours: "24小時",             closed: "—" },
-        { src: "/web/nearby/shop-organic-marche.jpg", name: "天然食品 Kokekokko", dist: "步行3分鐘", desc: "無農藥蔬菜・天然酵母麵包", addr: "日本和歌山縣新宮市千穗1-1-45",   tel: "0735-23-0423", hours: "—",                    closed: "—" },
-        { src: "/web/nearby/shop-liquor.jpg",         name: "堀酒店",           dist: "步行4分鐘",  desc: "酒鋪・在地酒",             addr: "日本和歌山縣新宮市千穗1-8-13",   tel: "0735-22-5353", hours: "～19:00",              closed: "—" }
+        { src: "/web/nearby/restaurant-tanukiya.webp", name: "狸屋",             dist: "步行2分鐘",  desc: "烏龍麵・蕎麥麵・目張壽司",   addr: "日本和歌山縣新宮市千穗1-1-50",   tel: "0735-22-2978", hours: "11:00–20:00",        closed: "週三公休" },
+        { src: "/web/nearby/restaurant-yokaya.webp",   name: "陽香屋",           dist: "步行2分鐘",  desc: "拉麵・營業至凌晨2點",       addr: "日本和歌山縣新宮市千穗2-4-17",   tel: "0735-21-7920", hours: "11:30–13:30 / 17:30–2:00", closed: "週一公休" },
+        { src: "/web/nearby/restaurant-matsusaka.webp", name: "松坂牛排",        dist: "步行10分鐘", desc: "牛排・僅晚間營業",         addr: "日本和歌山縣新宮市大橋通4-1-13", tel: "0735-22-9468", hours: "17:00–21:00",        closed: "—" },
+        { src: "/web/nearby/restaurant-manten.webp",   name: "萬天",             dist: "步行12分鐘", desc: "大阪燒・鐵板燒",           addr: "日本和歌山縣新宮市新宮542-1",    tel: "0735-23-9277", hours: "—",                    closed: "週日公休" },
+        { src: "/web/nearby/naka-kori.webp",           name: "仲冰店",           dist: "步行7分鐘",  desc: "刨冰・全年無休",           addr: "日本和歌山縣新宮市仲之町2-2-21", tel: "—",            hours: "白天營業",           closed: "全年無休" },
+        { src: "/web/nearby/familymart.webp",          name: "全家便利商店 千穗三丁目店", dist: "步行3分鐘", desc: "便利商店，24小時",      addr: "日本和歌山縣新宮市千穗3丁目",     tel: "—",            hours: "24小時",             closed: "—" },
+        { src: "/web/nearby/shop-organic-marche.webp", name: "天然食品 Kokekokko", dist: "步行3分鐘", desc: "無農藥蔬菜・天然酵母麵包", addr: "日本和歌山縣新宮市千穗1-1-45",   tel: "0735-23-0423", hours: "—",                    closed: "—" },
+        { src: "/web/nearby/shop-liquor.webp",         name: "堀酒店",           dist: "步行4分鐘",  desc: "酒鋪・在地酒",             addr: "日本和歌山縣新宮市千穗1-8-13",   tel: "0735-22-5353", hours: "～19:00",              closed: "—" }
       ]
     },
     access: {
@@ -638,34 +638,34 @@ const BUS_FROM = [];
 const BUS_TO   = [];
 
 const ROOM_IMAGES = [
-  { src: "/web/interior/room-overview.jpg",  ja: "客室全景",      en: "Overview",     zh: "客房全景" },
-  { src: "/web/interior/room-living-1.jpg",  ja: "居間",          en: "Living",       zh: "客廳" },
-  { src: "/web/interior/room-bedroom.jpg",   ja: "ヒノキの床",    en: "Hinoki floor", zh: "檜木地板" },
-  { src: "/web/interior/room-kitchen.jpg",   ja: "キッチン",      en: "Kitchen",      zh: "廚房" },
-  { src: "/web/interior/room-washroom.jpg",  ja: "洗面",          en: "Washroom",     zh: "洗手台" },
-  { src: "/web/interior/room-bath.jpg",      ja: "シャワー",      en: "Shower",       zh: "淋浴間" },
-  { src: "/web/interior/room-toilet.jpg",    ja: "お手洗い",      en: "Lavatory",     zh: "廁所" },
-  { src: "/web/interior/room-view.jpg",      ja: "眺め",          en: "View",         zh: "景色" },
+  { src: "/web/interior/room-overview.webp",  ja: "客室全景",      en: "Overview",     zh: "客房全景" },
+  { src: "/web/interior/room-living-1.webp",  ja: "居間",          en: "Living",       zh: "客廳" },
+  { src: "/web/interior/room-bedroom.webp",   ja: "ヒノキの床",    en: "Hinoki floor", zh: "檜木地板" },
+  { src: "/web/interior/room-kitchen.webp",   ja: "キッチン",      en: "Kitchen",      zh: "廚房" },
+  { src: "/web/interior/room-washroom.webp",  ja: "洗面",          en: "Washroom",     zh: "洗手台" },
+  { src: "/web/interior/room-bath.webp",      ja: "シャワー",      en: "Shower",       zh: "淋浴間" },
+  { src: "/web/interior/room-toilet.webp",    ja: "お手洗い",      en: "Lavatory",     zh: "廁所" },
+  { src: "/web/interior/room-view.webp",      ja: "眺め",          en: "View",         zh: "景色" },
 ];
 
 // ── 写真の説明の文字（読み上げと画像検索用。写っている物だけを書く） ──
 const KURA_ALT = {
-  "/web/kamikura-shrine/view-1.jpg": ["神倉神社の朱色の社殿の軒先と、眼下に広がる新宮の街と海", "Vermilion eaves of Kamikura Shrine above the town of Shingū and the sea", "神倉神社的朱紅屋簷，以及山下的新宮市街與大海"],
-  "/web/kamikura-shrine/view-2.jpg": ["神倉神社の大岩のそばから見下ろす新宮の街並み", "Shingū seen from beside the great rock at Kamikura Shrine", "從神倉神社巨岩旁俯瞰新宮市街"],
-  "/web/concept/concept-room-dark.jpg": ["ベッドとソファを置いた板張りの部屋の線画", "Line drawing of a wood-floored room with a bed and a sofa", "擺放床與沙發的木地板房間線稿"],
-  "/web/hayatama/hayatama-torii-gate.jpg": ["熊野速玉大社の朱塗りの鳥居と、木立の中へ続く参道", "Vermilion torii of Kumano Hayatama Taisha and the path into the trees", "熊野速玉大社的朱紅鳥居與通往林間的參道"],
-  "/web/nagi-no-yu/nagi-no-yu-bath.jpg": ["なぎの湯の浴室。タイル張りの湯船と富士山の壁絵", "Bathing room of Nagi-no-yu with tiled tubs and a Mt. Fuji wall painting", "Nagi-no-yu 浴室，磁磚浴池與富士山壁畫"],
-  "/web/festival/otou-matsuri.jpg": ["御燈祭の夜、鳥居の前で松明を掲げる大勢の上り子", "Crowd holding up burning torches before a torii on the night of the Otō Matsuri", "御燈祭之夜，眾多參加者在鳥居前高舉火把"],
-  "/web/kinegadani/kinegadani-shrine.jpg": ["森の中の貴祢谷社。狛犬のあいだを社へ上る石段", "Kinegadani Shrine in the forest, stone steps rising between guardian statues", "林中的貴祢谷社，石階從狛犬之間通往神社"],
-  "/web/kinegadani/kinegadani-ritual.jpg": ["貴祢谷社の前に立つ、白衣と緋袴の巫女", "Shrine maiden in white and scarlet before Kinegadani Shrine", "身穿白衣緋袴、站在貴祢谷社前的巫女"],
-  "/web/interior/room-overview.jpg": ["ヒノキの床の客室。革のソファとベッド2台", "Guest room with hinoki floors, a leather sofa and two beds", "檜木地板客房，皮沙發與兩張床"],
-  "/web/interior/room-living-1.jpg": ["窓ぎわの食卓と椅子、ベッド、ソファ", "Dining table by the window with a bed and a sofa", "窗邊的餐桌椅、床與沙發"],
-  "/web/interior/room-bedroom.jpg": ["広く張られたヒノキの床と、奥のソファとベッド", "Wide hinoki floor with the sofa and beds beyond", "寬敞的檜木地板，後方是沙發與床"],
-  "/web/interior/room-kitchen.jpg": ["冷蔵庫、電子レンジ、コンロ、流しのあるキッチン", "Kitchen with refrigerator, microwave, stove and sink", "設有冰箱、微波爐、爐具與水槽的廚房"],
-  "/web/interior/room-washroom.jpg": ["木枠の丸い鏡が掛かった洗面台", "Washbasin with a wood-framed mirror", "掛有木框鏡子的洗手台"],
-  "/web/interior/room-bath.jpg": ["シャワー室", "Shower room", "淋浴間"],
-  "/web/interior/room-toilet.jpg": ["お手洗い", "Toilet", "廁所"],
-  "/web/interior/room-view.jpg": ["宿の外の眺め。青空と緑の山", "View outside: blue sky and a green hill", "屋外景色，藍天與綠山"],
+  "/web/kamikura-shrine/view-1.webp": ["神倉神社の朱色の社殿の軒先と、眼下に広がる新宮の街と海", "Vermilion eaves of Kamikura Shrine above the town of Shingū and the sea", "神倉神社的朱紅屋簷，以及山下的新宮市街與大海"],
+  "/web/kamikura-shrine/view-2.webp": ["神倉神社の大岩のそばから見下ろす新宮の街並み", "Shingū seen from beside the great rock at Kamikura Shrine", "從神倉神社巨岩旁俯瞰新宮市街"],
+  "/web/concept/concept-room-dark.webp": ["ベッドとソファを置いた板張りの部屋の線画", "Line drawing of a wood-floored room with a bed and a sofa", "擺放床與沙發的木地板房間線稿"],
+  "/web/hayatama/hayatama-torii-gate.webp": ["熊野速玉大社の朱塗りの鳥居と、木立の中へ続く参道", "Vermilion torii of Kumano Hayatama Taisha and the path into the trees", "熊野速玉大社的朱紅鳥居與通往林間的參道"],
+  "/web/nagi-no-yu/nagi-no-yu-bath.webp": ["なぎの湯の浴室。タイル張りの湯船と富士山の壁絵", "Bathing room of Nagi-no-yu with tiled tubs and a Mt. Fuji wall painting", "Nagi-no-yu 浴室，磁磚浴池與富士山壁畫"],
+  "/web/festival/otou-matsuri.webp": ["御燈祭の夜、鳥居の前で松明を掲げる大勢の上り子", "Crowd holding up burning torches before a torii on the night of the Otō Matsuri", "御燈祭之夜，眾多參加者在鳥居前高舉火把"],
+  "/web/kinegadani/kinegadani-shrine.webp": ["森の中の貴祢谷社。狛犬のあいだを社へ上る石段", "Kinegadani Shrine in the forest, stone steps rising between guardian statues", "林中的貴祢谷社，石階從狛犬之間通往神社"],
+  "/web/kinegadani/kinegadani-ritual.webp": ["貴祢谷社の前に立つ、白衣と緋袴の巫女", "Shrine maiden in white and scarlet before Kinegadani Shrine", "身穿白衣緋袴、站在貴祢谷社前的巫女"],
+  "/web/interior/room-overview.webp": ["ヒノキの床の客室。革のソファとベッド2台", "Guest room with hinoki floors, a leather sofa and two beds", "檜木地板客房，皮沙發與兩張床"],
+  "/web/interior/room-living-1.webp": ["窓ぎわの食卓と椅子、ベッド、ソファ", "Dining table by the window with a bed and a sofa", "窗邊的餐桌椅、床與沙發"],
+  "/web/interior/room-bedroom.webp": ["広く張られたヒノキの床と、奥のソファとベッド", "Wide hinoki floor with the sofa and beds beyond", "寬敞的檜木地板，後方是沙發與床"],
+  "/web/interior/room-kitchen.webp": ["冷蔵庫、電子レンジ、コンロ、流しのあるキッチン", "Kitchen with refrigerator, microwave, stove and sink", "設有冰箱、微波爐、爐具與水槽的廚房"],
+  "/web/interior/room-washroom.webp": ["木枠の丸い鏡が掛かった洗面台", "Washbasin with a wood-framed mirror", "掛有木框鏡子的洗手台"],
+  "/web/interior/room-bath.webp": ["シャワー室", "Shower room", "淋浴間"],
+  "/web/interior/room-toilet.webp": ["お手洗い", "Toilet", "廁所"],
+  "/web/interior/room-view.webp": ["宿の外の眺め。青空と緑の山", "View outside: blue sky and a green hill", "屋外景色，藍天與綠山"],
 };
 function kuraAlt(src, lang) {
   const a = KURA_ALT[src] || ["", "", ""], l = lang || document.documentElement.lang || "ja";
@@ -778,7 +778,7 @@ function Hero({ layout = "fullbleed", lang }) {
   return (
     <section className="k-hero" data-hero={layout} id="top">
       <div className="k-hero__media">
-        <img src="/web/kamikura-shrine/view-1.jpg" alt={kuraAlt("/web/kamikura-shrine/view-1.jpg", lang)} />
+        <img src="/web/kamikura-shrine/view-1.webp" alt={kuraAlt("/web/kamikura-shrine/view-1.webp", lang)} />
       </div>
       <div className="k-hero__scrim"></div>
       {lang === "ja" && <div className="k-hero__vertical">熊野古道、神倉</div>}
@@ -877,7 +877,7 @@ function RoomSection({ lang, layout = "strip", onOpen }) {
         <div className="k-room__strip" data-rooms={layout} style={{ marginTop: "clamp(40px, 5vw, 70px)" }}>
           {ROOM_IMAGES.map((img, i) => (
             <button key={i} onClick={() => onOpen(i)} aria-label={tri(lang, img.ja, img.en, img.zh)} className={i === 0 ? "is-first" : ""}>
-              <div className="k-room__strip__media"><img src={img.src} alt={kuraAlt(img.src, lang)} loading="lazy" /></div>
+              <div className="k-room__strip__media"><img loading="lazy" src={img.src} alt={kuraAlt(img.src, lang)} /></div>
               <div className="k-room__strip__cap">
                 <span className="ja">{tri(lang, img.ja, img.en, img.zh)}</span>
                 <span className="i">{String(i + 1).padStart(2, "0")} / {String(ROOM_IMAGES.length).padStart(2, "0")}</span>
@@ -928,7 +928,7 @@ function ConceptSection({ lang }) {
         </div>
 
         <div className="ed-media ed-media--dark reveal">
-          <img loading="lazy" src="/web/concept/concept-room-dark.jpg" alt={kuraAlt("/web/concept/concept-room-dark.jpg", lang)} />
+          <img loading="lazy" src="/web/concept/concept-room-dark.webp" alt={kuraAlt("/web/concept/concept-room-dark.webp", lang)} />
         </div>
 
         <div className="ed-body reveal">
@@ -1000,7 +1000,7 @@ function KamikuraBlock({ lang }) {
           <p className="ed-head__lede">{tri(lang, "熊野信仰の発祥地。", "The birthplace of Kumano faith.", "熊野信仰的發源地。")}</p>
         </div>
         <div className="ed-media reveal">
-          <img loading="lazy" src="/web/kamikura-shrine/view-2.jpg" alt={kuraAlt("/web/kamikura-shrine/view-2.jpg", lang)} style={{ objectPosition: "center 40%" }} />
+          <img loading="lazy" src="/web/kamikura-shrine/view-2.webp" alt={kuraAlt("/web/kamikura-shrine/view-2.webp", lang)} style={{ objectPosition: "center 40%" }} />
         </div>
         <div className="ed-body reveal">
           <div className="ed-body__copy">
@@ -1033,7 +1033,7 @@ function HayatamaBlock({ lang, onOpenSpecial }) {
           <p className="ed-head__lede">{tri(lang, "熊野三山の一社、世界遺産。", "One of the three Kumano Grand Shrines · World Heritage", "熊野三山之一，世界遺產。")}</p>
         </div>
         <div className="ed-media reveal" onClick={() => onOpenSpecial("hayatama")} style={{ cursor: "pointer" }}>
-          <img loading="lazy" src="/web/hayatama/hayatama-torii-gate.jpg" alt={kuraAlt("/web/hayatama/hayatama-torii-gate.jpg", lang)} style={{ objectPosition: "center 30%" }} />
+          <img loading="lazy" src="/web/hayatama/hayatama-torii-gate.webp" alt={kuraAlt("/web/hayatama/hayatama-torii-gate.webp", lang)} style={{ objectPosition: "center 30%" }} />
         </div>
         <div className="ed-body reveal">
           <div className="ed-body__copy">
@@ -1067,7 +1067,7 @@ function NagiBlock({ lang }) {
           <p className="ed-head__lede">{tri(lang, "歩いていける、市民の銭湯。", "The local public bathhouse, on foot.", "步行可達的市民澡堂。")}</p>
         </div>
         <div className="ed-media reveal">
-          <img loading="lazy" src="/web/nagi-no-yu/nagi-no-yu-bath.jpg" alt={kuraAlt("/web/nagi-no-yu/nagi-no-yu-bath.jpg", lang)} />
+          <img loading="lazy" src="/web/nagi-no-yu/nagi-no-yu-bath.webp" alt={kuraAlt("/web/nagi-no-yu/nagi-no-yu-bath.webp", lang)} />
         </div>
         <div className="ed-body reveal">
           <div className="ed-body__copy">
@@ -1100,7 +1100,7 @@ function OtouBlock({ lang, onOpenSpecial }) {
           <p className="ed-head__lede">{o.date}</p>
         </div>
         <div className="ed-media reveal" onClick={() => onOpenSpecial("otou")} style={{ cursor: "pointer" }}>
-          <img loading="lazy" src="/web/festival/otou-matsuri.jpg" alt={kuraAlt("/web/festival/otou-matsuri.jpg", lang)} />
+          <img loading="lazy" src="/web/festival/otou-matsuri.webp" alt={kuraAlt("/web/festival/otou-matsuri.webp", lang)} />
         </div>
         <div className="ed-body reveal">
           <div className="ed-body__copy">
@@ -1130,7 +1130,7 @@ function KinegadaniBlock({ lang, onOpenSpecial }) {
           <p className="ed-head__lede">{k.date}</p>
         </div>
         <div className="ed-media reveal" onClick={() => onOpenSpecial("kinegadani")} style={{ cursor: "pointer" }}>
-          <img loading="lazy" src="/web/kinegadani/kinegadani-shrine.jpg" alt={kuraAlt("/web/kinegadani/kinegadani-shrine.jpg", lang)} />
+          <img loading="lazy" src="/web/kinegadani/kinegadani-shrine.webp" alt={kuraAlt("/web/kinegadani/kinegadani-shrine.webp", lang)} />
         </div>
         <div className="ed-body reveal">
           <div className="ed-body__copy">
@@ -1195,7 +1195,7 @@ function ShopsBlock({ lang }) {
             {cards.map((card, i) => (
               <div key={i} className={"ed-shops__preview-card" + (shownIdx === i ? " is-on" : "")}>
                 <div className="ed-shops__preview-media">
-                  <img src={card.src} alt={card.name} loading="lazy" />
+                  <img loading="lazy" src={card.src} alt={card.name} />
                 </div>
                 <div className="ed-shops__preview-meta">
                   <div className="name">{card.name}</div>
@@ -1625,8 +1625,8 @@ function SpecialsSection({ lang, onOpenSpecial }) {
   const o = C[lang].otou;
   const k = C[lang].kinegadani;
   const items = [
-    { kind: "otou",       data: o, img: "/web/festival/otou-matsuri.jpg",         tone: "fire"   },
-    { kind: "kinegadani", data: k, img: "/web/kinegadani/kinegadani-shrine.jpg", tone: "forest" }
+    { kind: "otou",       data: o, img: "/web/festival/otou-matsuri.webp",         tone: "fire"   },
+    { kind: "kinegadani", data: k, img: "/web/kinegadani/kinegadani-shrine.webp", tone: "forest" }
   ];
   return (
     <section className="k-specials" aria-label={tri(lang, "特設ページ", "Special pages", "特別介紹頁")}>
@@ -1650,7 +1650,7 @@ function SpecialsSection({ lang, onOpenSpecial }) {
           <button key={it.kind} className="k-specials__card reveal" data-tone={it.tone} type="button"
                   onClick={() => onOpenSpecial(it.kind)} style={{ transitionDelay: (i * 0.12) + "s" }}>
             <div className="k-specials__media">
-              <img src={it.img} alt={kuraAlt(it.img, lang)} loading="lazy" />
+              <img loading="lazy" src={it.img} alt={kuraAlt(it.img, lang)} />
             </div>
             <div className="k-specials__copy">
               <div className="k-specials__card-eyebrow">
@@ -1677,7 +1677,7 @@ function OtouBanner({ lang, onOpen }) {
     <section className="k-otou-banner" aria-label={o.title}>
       <button type="button" className="k-otou-banner__inner reveal" onClick={onOpen}>
         <div className="k-otou-banner__media">
-          <img loading="lazy" src="/web/festival/otou-matsuri.jpg" alt={kuraAlt("/web/festival/otou-matsuri.jpg", lang)} />
+          <img loading="lazy" src="/web/festival/otou-matsuri.webp" alt={kuraAlt("/web/festival/otou-matsuri.webp", lang)} />
         </div>
         <div className="k-otou-banner__copy">
           <div className="k-otou-banner__eyebrow">
