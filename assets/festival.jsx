@@ -4,8 +4,15 @@
 // Loaded after React + sei-app.jsx; exposes FestivalOverlay on window.
 // ─────────────────────────────────────────────────────────────
 
+// 次の御燈祭（毎年2月6日）の日付と曜日
+function nextOtou(lang) {
+  const n = new Date(), y = n > new Date(n.getFullYear(), 1, 7) ? n.getFullYear() + 1 : n.getFullYear(), w = new Date(y, 1, 6).getDay();
+  return lang === "ja" ? y + "年2月6日（" + "日月火水木金土"[w] + "）" : lang === "zh" ? y + "年2月6日（" + "日一二三四五六"[w] + "）" : ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][w] + ", February 6, " + y;
+}
+
 function FestivalContent({ lang, onClose }) {
   const ja = lang === "ja";
+  const t3 = (a, b, c) => lang === "ja" ? a : lang === "zh" ? c : b;
   return (
     <>
       {/* ── HERO ── */}
@@ -18,24 +25,25 @@ function FestivalContent({ lang, onClose }) {
         <div className="otou-hero__shell">
           <div className="otou-hero__topmeta">
             <button className="otou-hero__back" onClick={onClose}>
-              <span className="arrow">←</span> {ja ? "戻る" : "Back"}
+              <span className="arrow">←</span> {t3("戻る", "Back", "返回")}
             </button>
-            <span>Special · {ja ? "御燈祭特設" : "Otō Matsuri"}</span>
+            <span>Special · {t3("御燈祭特設", "Otō Matsuri", "御燈祭")}</span>
           </div>
 
           <div className="otou-hero__center">
             <div>
               <div className="otou-hero__eyebrow">
                 <span className="rule"></span>
-                <span className="vm">{ja ? "神倉神社の例祭" : "Annual festival of Kamikura Shrine"}</span>
+                <span className="vm">{t3("神倉神社の例祭", "Annual festival of Kamikura Shrine", "神倉神社的例祭")}</span>
               </div>
               <h1 className="otou-hero__title">
-                {ja ? "御燈祭" : "Otō Matsuri"}
-                <span className="small">{ja ? "Otō Matsuri · Fire Festival of Kamikura" : "御燈祭 · 神倉神社の火祭り"}</span>
+                {t3("御燈祭", "Otō Matsuri", "御燈祭")}
+                <span className="small">{t3("Otō Matsuri · Fire Festival of Kamikura", "御燈祭 · 神倉神社の火祭り", "Otō Matsuri · 神倉神社的火祭")}</span>
               </h1>
               <p className="otou-hero__sub">
                 {ja
                   ? <>熊野古道KURAの目の前、神倉神社の石段が舞台となる火祭りです。<br/>毎年二月六日の夜に行われます。</>
+                  : lang === "zh" ? <>以熊野古道KURA眼前的神倉神社石階為舞台的火祭。<br/>每年二月六日夜晚舉行。</>
                   : <>A fire festival held on the stone steps of Kamikura Shrine — directly in front of Kumano Kodō KURA.<br/>Every year, on the night of February 6.</>
                 }
               </p>
@@ -45,9 +53,10 @@ function FestivalContent({ lang, onClose }) {
           <div className="otou-hero__bottom">
             <div className="otou-hero__date">
               <strong>2 / 6</strong>
-              {ja ? "毎年二月六日 夜" : "Every February 6, at night"}
+              {t3("毎年二月六日 夜", "Every February 6, at night", "每年二月六日 夜晚")}
+              <span className="otou-hero__next" style={{ display: "block", marginTop: 6, letterSpacing: ".08em" }}>{t3("次回 ", "Next: ", "下次 ")}{nextOtou(lang)}</span>
             </div>
-            <div>{ja ? "国指定 重要無形民俗文化財" : "Important Intangible Folk Cultural Property"}</div>
+            <div>{t3("国指定 重要無形民俗文化財", "Important Intangible Folk Cultural Property", "日本國指定 重要無形民俗文化財")}</div>
           </div>
         </div>
       </section>
@@ -59,21 +68,15 @@ function FestivalContent({ lang, onClose }) {
           <article className="otou-prose">
             <div className="otou-prose__index">
               <span className="num">01</span>
-              {ja ? "概要 / Outline" : "01 / Outline"}
+              {t3("概要 / Outline", "01 / Outline", "概要 / Outline")}
             </div>
             <div className="otou-prose__body">
-              <h3>{ja ? "火を手に、石段を駆け下りる祭り。" : "Torches in hand, down the stone steps."}</h3>
-              <p>{ja
-                ? "御燈祭は、毎年二月六日の夜に神倉神社で行われる火祭りです。"
-                : "Otō Matsuri is a fire festival held at Kamikura Shrine every February 6, at night."}
+              <h3>{t3("火を手に、石段を駆け下りる祭り。", "Torches in hand, down the stone steps.", "手持火炬，奔下石階的祭典。")}</h3>
+              <p>{t3("御燈祭は、毎年二月六日の夜に神倉神社で行われる火祭りです。", "Otō Matsuri is a fire festival held at Kamikura Shrine every February 6, at night.", "御燈祭是每年二月六日夜晚，在神倉神社舉行的火祭。")}
               </p>
-              <p>{ja
-                ? "白襦袢に荒縄を巻いた上り子たちが、松明を手に538段の石段を駆け下ります。山がひとすじの火の流れになり、街の灯りと混じり合います。"
-                : "Men in white — the nobori-ko — bound with rope, run down the 538 stone steps with burning torches. For a moment the mountain becomes a single line of fire."}
+              <p>{t3("白襦袢に荒縄を巻いた上り子たちが、松明を手に538段の石段を駆け下ります。山がひとすじの火の流れになり、街の灯りと混じり合います。", "Men in white — the nobori-ko — bound with rope, run down the 538 stone steps with burning torches. For a moment the mountain becomes a single line of fire.", "身穿白衣、腰纏粗繩的「上り子」手持火炬，奔下538階石階。山間化為一道火流，與街上的燈火交融。")}
               </p>
-              <div className="otou-prose__pull">{ja
-                ? "「上り子（のぼりこ）」と呼ばれる参加者は、祭りの一週間前から白い物だけを食べる精進潔斎を行い、まつりに臨みます。"
-                : "The participants, called nobori-ko, observe a week of purification before the festival — eating only foods that are white in colour."}
+              <div className="otou-prose__pull">{t3("「上り子（のぼりこ）」と呼ばれる参加者は、祭りの一週間前から白い物だけを食べる精進潔斎を行い、まつりに臨みます。", "The participants, called nobori-ko, observe a week of purification before the festival — eating only foods that are white in colour.", "參加者稱為「上り子（Noboriko）」，在祭典前一週只吃白色的食物，潔淨身心後參加祭典。")}
               </div>
             </div>
           </article>
@@ -81,21 +84,15 @@ function FestivalContent({ lang, onClose }) {
           <article className="otou-prose">
             <div className="otou-prose__index">
               <span className="num">02</span>
-              {ja ? "歴史 / Heritage" : "02 / Heritage"}
+              {t3("歴史 / Heritage", "02 / Heritage", "歷史 / Heritage")}
             </div>
             <div className="otou-prose__body">
-              <h3>{ja ? "千四百年を超える、熊野信仰の例祭。" : "Over 1,400 years of Kumano faith."}</h3>
-              <p>{ja
-                ? "御燈祭は神倉神社の例祭で、千四百年以上の歴史を持つと伝えられています。"
-                : "Otō Matsuri is the annual rite of Kamikura Shrine, said to be over 1,400 years old."}
+              <h3>{t3("千四百年を超える、熊野信仰の例祭。", "Over 1,400 years of Kumano faith.", "延續超過一千四百年的熊野信仰例祭。")}</h3>
+              <p>{t3("御燈祭は神倉神社の例祭で、千四百年以上の歴史を持つと伝えられています。", "Otō Matsuri is the annual rite of Kamikura Shrine, said to be over 1,400 years old.", "御燈祭是神倉神社的例祭，相傳已有一千四百年以上的歷史。")}
               </p>
-              <p>{ja
-                ? "神武天皇の東征神話に由来する古い祭りで、二〇一六年には国の重要無形民俗文化財に指定されました。新宮の地に根ざした、現役の民俗行事です。"
-                : "Rooted in the myth of Emperor Jinmu's eastern expedition, it was designated an Important Intangible Folk Cultural Property of Japan in March 2016. A living tradition of Shingū."}
+              <p>{t3("神武天皇の東征神話に由来する古い祭りで、二〇一六年には国の重要無形民俗文化財に指定されました。新宮の地に根ざした、現役の民俗行事です。", "Rooted in the myth of Emperor Jinmu's eastern expedition, it was designated an Important Intangible Folk Cultural Property of Japan in March 2016. A living tradition of Shingū.", "這項古老的祭典源自神武天皇東征的神話，2016年獲指定為日本國家重要無形民俗文化財，是深植於新宮、延續至今的民俗活動。")}
               </p>
-              <p className="muted">{ja
-                ? "国指定 重要無形民俗文化財（二〇一六年三月指定）"
-                : "Important Intangible Folk Cultural Property — designated March 2016."}
+              <p className="muted">{t3("国指定 重要無形民俗文化財（二〇一六年三月指定）", "Important Intangible Folk Cultural Property — designated March 2016.", "日本國指定 重要無形民俗文化財（2016年3月指定）")}
               </p>
             </div>
           </article>
@@ -103,17 +100,13 @@ function FestivalContent({ lang, onClose }) {
           <article className="otou-prose">
             <div className="otou-prose__index">
               <span className="num">03</span>
-              {ja ? "実用情報 / Practical" : "03 / Practical"}
+              {t3("実用情報 / Practical", "03 / Practical", "實用資訊 / Practical")}
             </div>
             <div className="otou-prose__body">
-              <h3>{ja ? "見学は自由、参加は男子のみ。" : "Open to watch, men only to take part."}</h3>
-              <p>{ja
-                ? "見学は自由です。鳥居の外から、火の列が石段を下っていく様子をご覧いただけます。"
-                : "Anyone may come to watch. The procession of fire can be observed from outside the torii gate."}
+              <h3>{t3("見学は自由、参加は男子のみ。", "Open to watch, men only to take part.", "自由觀賞，僅限男性參加。")}</h3>
+              <p>{t3("見学は自由です。鳥居の外から、火の列が石段を下っていく様子をご覧いただけます。", "Anyone may come to watch. The procession of fire can be observed from outside the torii gate.", "任何人都可以自由觀賞。您可以從鳥居外側，欣賞火列沿石階而下的景象。")}
               </p>
-              <p>{ja
-                ? "参加できるのは男子のみで、一週間前から白米・かまぼこ・豆腐など白い物のみを食します。二〇二五年は約一千五百八十名の上り子が参加しました。"
-                : "Only men may take part, observing a week of purification beforehand — eating only white foods such as rice, kamaboko and tofu. In 2025, about 1,580 nobori-ko participated."}
+              <p>{t3("参加できるのは男子のみで、一週間前から白米・かまぼこ・豆腐など白い物のみを食します。二〇二五年は約一千五百八十名の上り子が参加しました。", "Only men may take part, observing a week of purification beforehand — eating only white foods such as rice, kamaboko and tofu. In 2025, about 1,580 nobori-ko participated.", "僅限男性參加，參加者從一週前開始只吃白飯、魚板、豆腐等白色的食物。2025年約有1,580名上り子參加。")}
               </p>
             </div>
           </article>
@@ -131,24 +124,18 @@ function FestivalContent({ lang, onClose }) {
             <div className="otou-position__copy">
               <div className="otou-prose__index" style={{ marginBottom: 22 }}>
                 <span className="num">04</span>
-                {ja ? "KURAから / From the inn" : "04 / From the inn"}
+                {t3("KURAから / From the inn", "04 / From the inn", "從KURA出發 / From the inn")}
               </div>
-              <h3>{ja ? "祭りの舞台は、宿の目の前です。" : "The festival, just outside the door."}</h3>
-              <p>{ja
-                ? "御燈祭の舞台になる神倉神社の石段は、熊野古道KURAのすぐ目の前にあります。"
-                : "The stone steps of Kamikura Shrine — where the festival happens — are directly in front of Kumano Kodō KURA."}
+              <h3>{t3("祭りの舞台は、宿の目の前です。", "The festival, just outside the door.", "祭典的舞台，就在旅宿眼前。")}</h3>
+              <p>{t3("御燈祭の舞台になる神倉神社の石段は、熊野古道KURAのすぐ目の前にあります。", "The stone steps of Kamikura Shrine — where the festival happens — are directly in front of Kumano Kodō KURA.", "御燈祭的舞台——神倉神社的石階，就在熊野古道KURA的正前方。")}
               </p>
-              <p>{ja
-                ? "KURAからは、上り子たちの、まつりに向かう勇ましい姿を見送ることができます。また、駆け下りてくる姿もすぐ近くで見ることができます。"
-                : "From KURA, you can see off the nobori-ko as they head bravely to the festival — and watch them run back down, close at hand."}
+              <p>{t3("KURAからは、上り子たちの、まつりに向かう勇ましい姿を見送ることができます。また、駆け下りてくる姿もすぐ近くで見ることができます。", "From KURA, you can see off the nobori-ko as they head bravely to the festival — and watch them run back down, close at hand.", "您可以從KURA目送上り子們英勇前往祭典的身影，也能在近處看到他們奔下石階的樣子。")}
               </p>
-              <p>{ja
-                ? "二月六日前後のご宿泊は、例年お問い合わせが集中いたします。お早めにご相談ください。"
-                : "Lodging around February 6 fills up quickly each year. Please enquire well in advance."}
+              <p>{t3("二月六日前後のご宿泊は、例年お問い合わせが集中いたします。お早めにご相談ください。", "Lodging around February 6 fills up quickly each year. Please enquire well in advance.", "每年二月六日前後的住宿洽詢特別集中，敬請及早聯繫。")}
               </p>
               <a className="otou-position__cta" href="#book" onClick={onClose}>
-                {ja ? "二月のご予約・お問い合わせ" : "Reserve for February"}
-                <span className="en">{ja ? "Reserve for February" : "二月のご予約"}</span>
+                {t3("二月のご予約・お問い合わせ", "Reserve for February", "二月的預訂與洽詢")}
+                <span className="en">{t3("Reserve for February", "二月のご予約", "Reserve for February")}</span>
               </a>
             </div>
           </div>
@@ -160,31 +147,31 @@ function FestivalContent({ lang, onClose }) {
         <div className="otou-sec__inner">
           <div className="otou-prose__index" style={{ color: "rgba(244,239,232,.55)", marginBottom: 20 }}>
             <span className="num" style={{ color: "var(--paper)" }}>05</span>
-            {ja ? "数字でみる御燈祭" : "05 / In numbers"}
+            {t3("数字でみる御燈祭", "05 / In numbers", "數字看御燈祭")}
           </div>
           <h3 style={{ fontFamily: "var(--mincho)", fontWeight: 500, fontSize: "clamp(28px, 3.4vw, 44px)", margin: "0 0 16px", letterSpacing: ".04em" }}>
-            {ja ? "数字でたどる御燈祭" : "The festival in numbers"}
+            {t3("数字でたどる御燈祭", "The festival in numbers", "從數字認識御燈祭")}
           </h3>
           <p style={{ fontSize: 15, lineHeight: 1.95, color: "rgba(244,239,232,.7)", maxWidth: "60ch", margin: 0 }}>
-            {ja ? "歴史・石段・参加者数など、御燈祭にまつわる数字をまとめました。" : "A few figures behind the festival — its history, steps, and participants."}
+            {t3("歴史・石段・参加者数など、御燈祭にまつわる数字をまとめました。", "A few figures behind the festival — its history, steps, and participants.", "整理了歷史、石階、參加人數等與御燈祭有關的數字。")}
           </p>
 
           <div className="otou-band">
             <div className="otou-band__cell">
               <div className="otou-band__num">1,400<span style={{ fontSize: ".6em", opacity: .7 }}>+</span></div>
-              <div className="otou-band__lbl">{ja ? "年の歴史" : "Years of tradition"}</div>
+              <div className="otou-band__lbl">{t3("年の歴史", "Years of tradition", "年的歷史")}</div>
             </div>
             <div className="otou-band__cell">
               <div className="otou-band__num">538</div>
-              <div className="otou-band__lbl">{ja ? "石段の数" : "Stone steps"}</div>
+              <div className="otou-band__lbl">{t3("石段の数", "Stone steps", "石階數")}</div>
             </div>
             <div className="otou-band__cell">
               <div className="otou-band__num">1,580</div>
-              <div className="otou-band__lbl">{ja ? "上り子（2025年）" : "Participants (2025)"}</div>
+              <div className="otou-band__lbl">{t3("上り子（2025年）", "Participants (2025)", "上り子（2025年）")}</div>
             </div>
             <div className="otou-band__cell">
               <div className="otou-band__num">2 / 6</div>
-              <div className="otou-band__lbl">{ja ? "例年の開催日" : "Annual date"}</div>
+              <div className="otou-band__lbl">{t3("例年の開催日", "Annual date", "每年的舉行日")}</div>
             </div>
           </div>
         </div>
@@ -194,16 +181,16 @@ function FestivalContent({ lang, onClose }) {
       <footer className="otou-foot">
         <div className="otou-foot__inner">
           <div>
-            <h6>{ja ? "References · 出典" : "References"}</h6>
+            <h6>{t3("References · 出典", "References", "參考資料 · References")}</h6>
             <ul>
-              <li><a href="https://www.city.shingu.lg.jp/info/35" target="_blank" rel="noreferrer">{ja ? "御燈祭｜新宮市" : "Otō Matsuri — Shingū City"}</a></li>
-              <li><a href="https://travel.nankikumano.jp/omatsuri/otoumatsuri/" target="_blank" rel="noreferrer">{ja ? "お燈まつりガイド｜南紀・熊野お祭りガイド" : "Festival guide — Nanki-Kumano"}</a></li>
-              <li><a href="https://ja.wikipedia.org/wiki/御燈祭" target="_blank" rel="noreferrer">{ja ? "御燈祭｜Wikipedia" : "Wikipedia (JA)"}</a></li>
+              <li><a href="https://www.city.shingu.lg.jp/info/35" target="_blank" rel="noreferrer">{t3("御燈祭｜新宮市", "Otō Matsuri — Shingū City", "御燈祭｜新宮市（日文）")}</a></li>
+              <li><a href="https://travel.nankikumano.jp/omatsuri/otoumatsuri/" target="_blank" rel="noreferrer">{t3("お燈まつりガイド｜南紀・熊野お祭りガイド", "Festival guide — Nanki-Kumano", "御燈祭指南｜南紀・熊野（日文）")}</a></li>
+              <li><a href="https://ja.wikipedia.org/wiki/御燈祭" target="_blank" rel="noreferrer">{t3("御燈祭｜Wikipedia", "Wikipedia (JA)", "御燈祭｜Wikipedia（日文）")}</a></li>
             </ul>
           </div>
           <div>
             <button className="otou-foot__back" onClick={onClose}>
-              {ja ? "熊野古道KURA トップへ戻る" : "Back to KURA"}
+              {t3("熊野古道KURA トップへ戻る", "Back to KURA", "返回熊野古道KURA首頁")}
             </button>
           </div>
         </div>
