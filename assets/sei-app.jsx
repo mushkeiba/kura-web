@@ -49,7 +49,7 @@ const C = {
       title1: "神倉山のふもと、",
       title2: "ひとときの休憩。",
       sub: "熊野古道を歩く方のための、ひのきの床板が美しい一棟貸しのゲストハウスです。",
-      priceLbl: "素泊まり / 1室1泊",
+      priceLbl: "素泊まり / 一棟1泊",
       scroll: "下へ"
     },
     sectionHead: {
@@ -131,7 +131,7 @@ const C = {
       {
         num: "03",
         title: "1日1組の貸切",
-        body: "1室まるごとをご予約のお客様だけでご利用いただけます。最大5〜6名様までご対応可能です。",
+        body: "一棟まるごとをご予約のお客様だけでご利用いただけます。最大5〜6名様までご対応可能です。",
         meta: "5〜6名様",
         img: "/web/interior/room-overview.webp"
       }
@@ -184,7 +184,7 @@ const C = {
     book: {
       channelTitle: "そのままご予約",
       channelSub: "Airbnb または Booking.com からお手続きいただけます",
-      priceUnit: "素泊まり / 1室1泊",
+      priceUnit: "素泊まり / 一棟1泊",
       cta: "Airbnbで予約する",
       ctaBooking: "Booking.comで予約する",
       airbnbUrl: "https://airbnb.jp/h/kumano-kodo-kura",
@@ -203,7 +203,8 @@ const C = {
       sentNote: "空室確認のうえ、追ってご連絡いたします。",
       occupiedLegend: "満室・ご予約済み",
       errorRequired: "必須項目が未入力です。",
-      errorDates: "カレンダーで、ご到着日とご出発日をお選びください。",
+      errorQuestion: "ご質問の内容をお書きください。",
+      errorDates: "カレンダーで、ご到着日とご出発日をお選びください。お決まりでない場合は「日程は未定です」にチェックを入れてください。",
       errorEmail: "メールアドレスの形式が正しくありません。",
       errorSend: "送信に失敗しました。お手数ですが、お電話（090-1484-0536）または info@kumano-kodo-kura.com までご連絡ください。"
     },
@@ -248,7 +249,7 @@ const C = {
       eyebrow: "Wakayama · Shingū · Kamikura",
       title1: "A quiet rest,",
       title2: "at the foot of Mt. Kamikura.",
-      sub: "A one-room guesthouse with hinoki cypress floors, for those walking the Kumano Kodō.",
+      sub: "A private whole-house guesthouse with hinoki cypress floors, for those walking the Kumano Kodō.",
       priceLbl: "Room only · Per night",
       scroll: "Scroll"
     },
@@ -281,7 +282,7 @@ const C = {
         index: "05 / Access",
         title: "Getting Here",
         titleEn: "アクセス",
-        lede: "1-8-5 Senbo, Shingū, Wakayama 647-0015, Japan"
+        lede: "1-8-5 Chiho, Shingū, Wakayama 647-0015, Japan"
       },
       book: {
         index: "10 / Reserve",
@@ -349,18 +350,18 @@ const C = {
       nagiClosed: "Closed Sundays · Jan 1, 3, 4",
       nagiPrice: "Adults ¥400 / Ages 6–12 ¥140 / under 6 ¥80",
       cards: [
-        { src: "/web/nearby/restaurant-tanukiya.webp", name: "Tanukiya",         dist: "2 min walk",  desc: "Udon, soba, mehari-zushi", addr: "1-1-50 Senbo, Shingū",        tel: "0735-22-2978", hours: "11:00–20:00",        closed: "Wed" },
-        { src: "/web/nearby/restaurant-yokaya.webp",   name: "Yōkaya",          dist: "2 min walk",  desc: "Ramen, until 2 am",       addr: "2-4-17 Senbo, Shingū",        tel: "0735-21-7920", hours: "11:30–13:30 / 17:30–2:00", closed: "Mon" },
+        { src: "/web/nearby/restaurant-tanukiya.webp", name: "Tanukiya",         dist: "2 min walk",  desc: "Udon, soba, mehari-zushi", addr: "1-1-50 Chiho, Shingū",        tel: "0735-22-2978", hours: "11:00–20:00",        closed: "Wed" },
+        { src: "/web/nearby/restaurant-yokaya.webp",   name: "Yōkaya",          dist: "2 min walk",  desc: "Ramen, until 2 am",       addr: "2-4-17 Chiho, Shingū",        tel: "0735-21-7920", hours: "11:30–13:30 / 17:30–2:00", closed: "Mon" },
         { src: "/web/nearby/restaurant-matsusaka.webp", name: "Matsusaka",       dist: "10 min walk", desc: "Steak, dinner only",      addr: "4-1-13 Ōhashi-dōri, Shingū", tel: "0735-22-9468", hours: "17:00–21:00",        closed: "—" },
         { src: "/web/nearby/naka-kori.webp",           name: "Naka-kōri-ten",     dist: "7 min walk",  desc: "Shaved ice, open year-round", addr: "2-2-21 Nakanochō, Shingū",   tel: "—",            hours: "Daytime",            closed: "Open daily" },
         { src: "/web/nearby/restaurant-manten.webp",   name: "Manten",           dist: "12 min walk", desc: "Okonomiyaki",             addr: "542-1 Shingū, Shingū",       tel: "0735-23-9277", hours: "—",                    closed: "Sun" },
-        { src: "/web/nearby/familymart.webp",          name: "FamilyMart Senbo 3-chome", dist: "3 min walk", desc: "Convenience, 24h",  addr: "Senbo 3-chōme, Shingū",       tel: "—",            hours: "24h",                  closed: "—" },
-        { src: "/web/nearby/shop-organic-marche.webp", name: "Cocekokko",        dist: "3 min walk",  desc: "Organic produce & bakery", addr: "1-1-45 Senbo, Shingū",       tel: "0735-23-0423", hours: "—",                    closed: "—" },
-        { src: "/web/nearby/shop-liquor.webp",         name: "Hori Sake Shop",    dist: "4 min walk",  desc: "Local sake & spirits",    addr: "1-8-13 Senbo, Shingū",       tel: "0735-22-5353", hours: "– 19:00",            closed: "—" }
+        { src: "/web/nearby/familymart.webp",          name: "FamilyMart Chiho 3-chome", dist: "3 min walk", desc: "Convenience, 24h",  addr: "Chiho 3-chōme, Shingū",       tel: "—",            hours: "24h",                  closed: "—" },
+        { src: "/web/nearby/shop-organic-marche.webp", name: "Cocekokko",        dist: "3 min walk",  desc: "Organic produce & bakery", addr: "1-1-45 Chiho, Shingū",       tel: "0735-23-0423", hours: "—",                    closed: "—" },
+        { src: "/web/nearby/shop-liquor.webp",         name: "Hori Sake Shop",    dist: "4 min walk",  desc: "Local sake & spirits",    addr: "1-8-13 Chiho, Shingū",       tel: "0735-22-5353", hours: "– 19:00",            closed: "—" }
       ]
     },
     access: {
-      pin: ["Kumano Kodō KURA", "1-8-5 Senbo, Shingū"],
+      pin: ["Kumano Kodō KURA", "1-8-5 Chiho, Shingū"],
       rows: [
         {
           label: "Train", letter: "Train",
@@ -403,7 +404,8 @@ const C = {
       sentNote: "We'll check availability and get back to you.",
       occupiedLegend: "Booked / unavailable",
       errorRequired: "Please fill in all required fields.",
-      errorDates: "Please choose your check-in and check-out dates on the calendar.",
+      errorQuestion: "Please write your question.",
+      errorDates: "Please choose your dates on the calendar, or tick “Dates not decided yet”.",
       errorEmail: "Please enter a valid email address.",
       errorSend: "Something went wrong. Please call us at +81 90-1484-0536 or email info@kumano-kodo-kura.com."
     },
@@ -492,7 +494,7 @@ const C = {
     },
     room: {
       title: "整間客房，僅供您獨享。",
-      lede: "以檜木地板打造，乾淨沉靜的一室空間。",
+      lede: "以檜木地板打造，乾淨沉靜的整棟空間。",
       body: [
         "每日僅接待一組客人，最多可入住5〜6位。",
         "適合家庭、朋友或團體旅行，盡情悠閒地享受。"
@@ -603,7 +605,8 @@ const C = {
       sentNote: "確認空房狀況後，將盡快與您聯繫。",
       occupiedLegend: "已預訂・無法選擇",
       errorRequired: "請填寫所有必填欄位。",
-      errorDates: "請在日曆上選擇抵達日與離開日。",
+      errorQuestion: "請填寫您的問題。",
+      errorDates: "請在日曆上選擇抵達日與離開日；若尚未決定，請勾選「日期未定」。",
       errorEmail: "請輸入正確格式的電子郵件地址。",
       errorSend: "傳送失敗，敬請來電（+81 90-1484-0536）或來信 info@kumano-kodo-kura.com。"
     },
@@ -786,7 +789,7 @@ function Hero({ layout = "fullbleed", lang }) {
       <div className="k-hero__shell">
         <div className="k-hero__topmeta">
           <span>Kumano Kodō KURA · Wakayama · Shingū</span>
-          <span>1·8·5 Senbo, Shingū</span>
+          <span>1·8·5 Chiho, Shingū</span>
         </div>
 
         <div className="k-hero__center">
@@ -860,7 +863,7 @@ function RoomSection({ lang, layout = "strip", onOpen }) {
             <div className="ed-meta">
               <div className="ed-meta__row">
                 <span className="ed-meta__lbl">{tri(lang, "1日1組", "Daily", "一日一組")}</span>
-                <span className="ed-meta__val">{tri(lang, "1室・最大5〜6名", "1 room · up to 5–6", "1室・最多5〜6位")}</span>
+                <span className="ed-meta__val">{tri(lang, "一棟貸し・最大5〜6名", "Whole house · up to 5–6", "整棟出租・最多5〜6位")}</span>
               </div>
               <div className="ed-meta__row">
                 <span className="ed-meta__lbl">{tri(lang, "素泊まり", "Room only", "純住宿")}</span>
@@ -1393,6 +1396,7 @@ function DirectInquiryForm({ lang }) {
   const [checkout, setCheckout] = useState(null);
   const [occupied, setOccupied] = useState(() => new Set());
   const [form, setForm] = useState({ name: "", email: "", phone: "", guests: "", message: "" });
+  const [undecided, setUndecided] = useState(false);
   const [status, setStatus] = useState("idle"); // idle | sending | sent | error
   const [errMsg, setErrMsg] = useState("");
   const doneRef = useRef(null), calRef = useRef(null);
@@ -1414,7 +1418,7 @@ function DirectInquiryForm({ lang }) {
     if (doneRef.current) { doneRef.current.scrollIntoView({ block: "center" }); doneRef.current.focus({ preventScroll: true }); }
   }, [status]);
 
-  const onPick = (ci, co) => { setCheckin(ci); setCheckout(co); };
+  const onPick = (ci, co) => { setCheckin(ci); setCheckout(co); setUndecided(false); };
 
   const handleField = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
 
@@ -1423,7 +1427,7 @@ function DirectInquiryForm({ lang }) {
     // ハニーポット：見えない項目に何か入っていたら黙って成功扱いにする
     if (form._hp) { setStatus("sent"); return; }
 
-    if (!checkin || !checkout) {
+    if (!undecided && (!checkin || !checkout)) {
       setStatus("error"); setErrMsg(b.errorDates);
       if (calRef.current) calRef.current.scrollIntoView({ block: "center", behavior: "smooth" });
       return;
@@ -1431,6 +1435,7 @@ function DirectInquiryForm({ lang }) {
     if (!form.name.trim() || !form.email.trim()) {
       setStatus("error"); setErrMsg(b.errorRequired); return;
     }
+    if (undecided && !form.message.trim()) { setStatus("error"); setErrMsg(b.errorQuestion); return; }
     if (!/^\S+@\S+\.\S+$/.test(form.email.trim())) {
       setStatus("error"); setErrMsg(b.errorEmail); return;
     }
@@ -1441,8 +1446,9 @@ function DirectInquiryForm({ lang }) {
         name: form.name.trim(),
         email: form.email.trim(),
         phone: form.phone.trim(),
-        checkin: fmtYmd(checkin),
-        checkout: fmtYmd(checkout),
+        checkin: undecided ? "" : fmtYmd(checkin),
+        checkout: undecided ? "" : fmtYmd(checkout),
+        lang: lang,
         guests: form.guests.trim(),
         message: form.message.trim(),
       };
@@ -1498,13 +1504,17 @@ function DirectInquiryForm({ lang }) {
         <form className="k-inquiry__form reveal" data-delay="300" onSubmit={handleSubmit}>
           <div className="k-inquiry__dates">
             <div className="k-inquiry__date">
-              <span className="k-inquiry__date-label">{b.fields.ci} *</span>
-              <span className="k-inquiry__date-value">{checkin ? fmtYmd(checkin) : "—"}</span>
+              <span className="k-inquiry__date-label">{b.fields.ci}{undecided ? "" : " *"}</span>
+              <span className="k-inquiry__date-value">{checkin && !undecided ? fmtYmd(checkin) : "—"}</span>
             </div>
             <div className="k-inquiry__date">
-              <span className="k-inquiry__date-label">{b.fields.co} *</span>
-              <span className="k-inquiry__date-value">{checkout ? fmtYmd(checkout) : "—"}</span>
-            </div>
+              <span className="k-inquiry__date-label">{b.fields.co}{undecided ? "" : " *"}</span>
+              <span className="k-inquiry__date-value">{checkout && !undecided ? fmtYmd(checkout) : "—"}</span>
+          </div>
+            <label className="k-inquiry__undecided">
+              <input type="checkbox" checked={undecided} onChange={(e) => { setUndecided(e.target.checked); if (status === "error") setStatus("idle"); }} />
+              <span>{tri(lang, "日程は未定です（ご質問のみ）", "Dates not decided yet (question only)", "日期未定（僅洽詢）")}</span>
+            </label>
           </div>
 
           <label className="k-inquiry__field">
@@ -1524,7 +1534,7 @@ function DirectInquiryForm({ lang }) {
             <input type="tel" value={form.phone} onChange={handleField("phone")} autoComplete="tel" />
           </label>
           <label className="k-inquiry__field k-inquiry__field--full">
-            <span>{b.fields.msg}</span>
+            <span>{b.fields.msg}{undecided ? " *" : ""}</span>
             <textarea rows="3" value={form.message} onChange={handleField("message")} placeholder={b.msgPlaceholder} />
           </label>
 
@@ -1724,7 +1734,7 @@ function Footer({ lang }) {
           <ul>
             <li>〒647-0015</li>
             <li>{tri(lang, "和歌山県新宮市", "Shingū, Wakayama", "日本和歌山縣新宮市")}</li>
-            <li>{tri(lang, "千穂 1-8-5", "1-8-5 Senbo", "千穗 1-8-5")}</li>
+            <li>{tri(lang, "千穂 1-8-5", "1-8-5 Chiho", "千穗 1-8-5")}</li>
           </ul>
         </div>
         <div>
