@@ -203,8 +203,9 @@ const C = {
       sentNote: "空室確認のうえ、追ってご連絡いたします。",
       occupiedLegend: "満室・ご予約済み",
       errorRequired: "必須項目が未入力です。",
+      errorDates: "カレンダーで、ご到着日とご出発日をお選びください。",
       errorEmail: "メールアドレスの形式が正しくありません。",
-      errorSend: "送信に失敗しました。お手数ですがお電話にてお問い合わせください。"
+      errorSend: "送信に失敗しました。お手数ですが、お電話（090-1484-0536）または info@kumano-kodo-kura.com までご連絡ください。"
     },
     otou: {
       eyebrow: "特設ページ",
@@ -402,8 +403,9 @@ const C = {
       sentNote: "We'll check availability and get back to you.",
       occupiedLegend: "Booked / unavailable",
       errorRequired: "Please fill in all required fields.",
+      errorDates: "Please choose your check-in and check-out dates on the calendar.",
       errorEmail: "Please enter a valid email address.",
-      errorSend: "Something went wrong. Please call us instead."
+      errorSend: "Something went wrong. Please call us at +81 90-1484-0536 or email info@kumano-kodo-kura.com."
     },
     otou: {
       eyebrow: "Special page",
@@ -601,8 +603,9 @@ const C = {
       sentNote: "確認空房狀況後，將盡快與您聯繫。",
       occupiedLegend: "已預訂・無法選擇",
       errorRequired: "請填寫所有必填欄位。",
+      errorDates: "請在日曆上選擇抵達日與離開日。",
       errorEmail: "請輸入正確格式的電子郵件地址。",
-      errorSend: "傳送失敗，敬請改以電話與我們聯繫。"
+      errorSend: "傳送失敗，敬請來電（+81 90-1484-0536）或來信 info@kumano-kodo-kura.com。"
     },
     otou: {
       eyebrow: "特別介紹",
@@ -1320,7 +1323,11 @@ function AvailabilityCalendar({ lang, checkin, checkout, onPick, occupied }) {
     return false;
   };
 
+  // その夜は埋まっていても、朝に出発する日としては選べる
+  const okAsCheckout = (d) => checkin && !checkout && d > checkin && isOccupied(d) && !rangeHasOccupied(checkin, d);
+
   const handleClick = (d) => {
+    if (okAsCheckout(d)) { onPick(checkin, d); return; }
     if (isPastOrOccupied(d)) return;
     if (!checkin || (checkin && checkout)) { onPick(d, null); return; }
     // checkin だけある状態
@@ -1353,7 +1360,7 @@ function AvailabilityCalendar({ lang, checkin, checkout, onPick, occupied }) {
       <div className="k-inquiry__cal-grid" key={year + "-" + month}>
         {cells.map((d, i) => {
           if (!d) return <span key={i} className="k-inquiry__cal-cell k-inquiry__cal-cell--empty" />;
-          const disabled = isPastOrOccupied(d);
+          const disabled = isPastOrOccupied(d) && !okAsCheckout(d);
           const isCheckin = sameDay(d, checkin);
           const isCheckout = sameDay(d, checkout);
           const inRange = checkin && checkout && d > checkin && d < checkout;
@@ -1365,7 +1372,7 @@ function AvailabilityCalendar({ lang, checkin, checkout, onPick, occupied }) {
             inRange ? "is-inrange" : "",
           ].filter(Boolean).join(" ");
           return (
-            <button key={i} type="button" className={cls} disabled={disabled && !isCheckin}
+            <button key={i} type="button" className={cls} disabled={disabled && !isCheckin && !isCheckout}
                     onClick={() => handleClick(d)}>
               {d.getDate()}
             </button>
@@ -1388,6 +1395,7 @@ function DirectInquiryForm({ lang }) {
   const [form, setForm] = useState({ name: "", email: "", phone: "", guests: "", message: "" });
   const [status, setStatus] = useState("idle"); // idle | sending | sent | error
   const [errMsg, setErrMsg] = useState("");
+  const doneRef = useRef(null), calRef = useRef(null);
 
   useEffect(() => {
     fetch(KURA_API_URL + "?action=availability")
@@ -1402,10 +1410,8 @@ function DirectInquiryForm({ lang }) {
 
   useEffect(() => {
     if (status !== "sent") return;
-    const t = setTimeout(() => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }, 3200);
-    return () => clearTimeout(t);
+    // 送信後は入力欄が消えてページが縮むので、「送信されました」を画面の中央に出す
+    if (doneRef.current) { doneRef.current.scrollIntoView({ block: "center" }); doneRef.current.focus({ preventScroll: true }); }
   }, [status]);
 
   const onPick = (ci, co) => { setCheckin(ci); setCheckout(co); };
@@ -1417,7 +1423,12 @@ function DirectInquiryForm({ lang }) {
     // ハニーポット：見えない項目に何か入っていたら黙って成功扱いにする
     if (form._hp) { setStatus("sent"); return; }
 
-    if (!form.name.trim() || !form.email.trim() || !checkin || !checkout) {
+    if (!checkin || !checkout) {
+      setStatus("error"); setErrMsg(b.errorDates);
+      if (calRef.current) calRef.current.scrollIntoView({ block: "center", behavior: "smooth" });
+      return;
+    }
+    if (!form.name.trim() || !form.email.trim()) {
       setStatus("error"); setErrMsg(b.errorRequired); return;
     }
     if (!/^\S+@\S+\.\S+$/.test(form.email.trim())) {
@@ -1450,7 +1461,7 @@ function DirectInquiryForm({ lang }) {
 
   if (status === "sent") {
     return (
-      <div className="k-inquiry k-inquiry--done reveal is-in">
+      <div className="k-inquiry k-inquiry--done reveal is-in" ref={doneRef} tabIndex={-1} role="status" style={{ outline: "none" }}>
         <div className="k-inquiry__done-mark"><span>✓</span></div>
         <p className="k-inquiry__done-text">{b.sent}</p>
         <p className="k-inquiry__done-note">{b.sentNote}</p>
@@ -1479,16 +1490,19 @@ function DirectInquiryForm({ lang }) {
       <div className="k-inquiry__or reveal" data-delay="150"><span>{b.orForm}</span></div>
 
       <div className="k-inquiry__grid">
+        <div ref={calRef}>
         <AvailabilityCalendar lang={lang} checkin={checkin} checkout={checkout} onPick={onPick} occupied={occupied} />
+        {status === "error" && errMsg === b.errorDates && <p className="k-inquiry__error" role="alert" style={{ marginTop: 14 }}>{errMsg}</p>}
+        </div>
 
         <form className="k-inquiry__form reveal" data-delay="300" onSubmit={handleSubmit}>
           <div className="k-inquiry__dates">
             <div className="k-inquiry__date">
-              <span className="k-inquiry__date-label">{b.fields.ci}</span>
+              <span className="k-inquiry__date-label">{b.fields.ci} *</span>
               <span className="k-inquiry__date-value">{checkin ? fmtYmd(checkin) : "—"}</span>
             </div>
             <div className="k-inquiry__date">
-              <span className="k-inquiry__date-label">{b.fields.co}</span>
+              <span className="k-inquiry__date-label">{b.fields.co} *</span>
               <span className="k-inquiry__date-value">{checkout ? fmtYmd(checkout) : "—"}</span>
             </div>
           </div>
@@ -1521,7 +1535,7 @@ function DirectInquiryForm({ lang }) {
                    value={form._hp || ""} onChange={(e) => setForm((f) => ({ ...f, _hp: e.target.value }))} />
           </div>
 
-          {status === "error" && <p className="k-inquiry__error" role="alert">{errMsg}</p>}
+          {status === "error" && errMsg !== b.errorDates && <p className="k-inquiry__error" role="alert">{errMsg}</p>}
 
           <button type="submit" className="k-inquiry__submit" disabled={status === "sending"}>
             {status === "sending" ? (
